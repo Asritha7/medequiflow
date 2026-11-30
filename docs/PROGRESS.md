@@ -4,14 +4,14 @@ Date: 2026-11-30. Phase 1 approved by user, including ContinuityProof as signatu
 
 Completed: research, preliminary competitor analysis, problem definition, product naming (not trademark clearance), data strategy, safety boundaries, bounded algorithm specification, evaluation method, cost strategy and ContinuityProof refinement. Phase 1 Git gate not applicable (pre-repository).
 
-## Phase 2 — active
+## Phase 2 — closed
 
 - [x] CP2.1 Local environment and allowance verified. Completion confirmed by the project owner.
 - [x] CP2.2 Repository and foundation checkpoint confirmed complete by the project owner. The Python backend lockfile was created and exercised in CP2.4.
 - [x] CP2.3 Monthly research audit completed. See [DATA_PROVENANCE.md](DATA_PROVENANCE.md) for provenance, structural and chronological checks, and usage limitations.
 - [x] CP2.4 Strict data models, independent cross-record validator, seeded development fixture, eight scenario overlays, data dictionary and focused acceptance tests implemented. Approved and closed after 44 passing foundation tests.
 - [x] CP2.5 Foundation regressions and local CP-SAT compatibility probes complete. Approved by the project owner.
-- [ ] CP2.6 Final review complete. The SKU exclusion blocker is resolved. CP2.6 is ready for project owner approval.
+- [x] CP2.6 Final review approved. The SKU exclusion blocker is resolved.
 
 ### CP2.4 verification, 2026-11-30
 
@@ -55,6 +55,113 @@ All 50 foundation tests passed in 2.75 seconds, including the six regression cas
 - Published fixture and dependency hashes preserved.
 - CP 2.1–2.5 approved.
 - CP 2.6 technical review approved.
-- Phase 2 closure pending pull request verification and merge.
+- Phase 2 closed. The project owner confirmed PR #1 merged at `aac256e`.
 - Additional expenditure: INR 0 reported.
 - Phase 3 implementation not started.
+
+## Phase 3 — forecasting
+
+CP 3.1 approved. [FORECASTING_SPEC.md](FORECASTING_SPEC.md) records the adopted fallback, rounding, stress, monthly baseline and donor exclusion policies. The signature fixture dates and daily reserve semantics are assigned to CP 3.3.
+
+### CP 3.2 — implemented, awaiting review
+
+The daily estimator accepts consumption history for one facility and SKU. It reports the selected window, usable, missing and censored counts, exact unrounded mean, and seven dated operational base and assumed-stress quantities. Insufficient evidence yields an explicit reason without demand estimates. Observed consumption on usable days may underrepresent latent demand.
+
+From `backend/`, `.venv/bin/python -m pytest -q` passed all 65 cases in 2.79 seconds (50 foundation, 15 forecasting). The published fixture and dependency lockfile retained their SHA-256 hashes. Forecast accuracy remains unevaluated. The project owner approved CP 3.2 after the 65 passing tests.
+
+### CP 3.3 — implemented, awaiting review
+
+Added the batch-aware, seven-day local projection and focused tests. Daily rows report physical and usable balances, FEFO consumption, expiry, unmet units and closing reserve shortfall. The engine reconciles each lot each day. The published development snapshot runs through the forecast and projection interfaces.
+
+The signature calendar now specifies December 1 dispatch, December 2 nearby arrival, December 4 or 5 distant arrival, and December 7 final close. Separate synthetic site ledgers reproduced the 60-unit donor reserve shortfall, the delayed recipient’s 40 unmet units on December 4, and the split that covers demand and maintains daily reserves.
+
+From `backend/`, `.venv/bin/python -m pytest -q` passed all 83 cases in 2.86 seconds (50 foundation, 15 forecasting, 18 projection). Before-and-after SHA-256 checks matched for the published development fixture and backend lockfile. Withdrawals are local outflows. Network transfer replay and donor envelope calculations remain pending. The project owner approved CP 3.3 after the 83 passing tests.
+
+### CP 3.4 — implemented, awaiting review
+
+Added the local donor–SKU–route envelope and its regression tests. The engine projects no transfer and aggregate candidate withdrawals with matched demand, receipt delays and daily reserve checks. It screens route availability and shelf life at modeled arrival. Shared commitments consume the same opening-stock and donor-continuity allowance across routes.
+
+From `backend/`, `.venv/bin/python -m pytest -q` passed all 99 tests in 2.87 seconds (83 prior cases and 16 envelope cases). Four small exhaustive references checked the fixed-order search. A synthetic test verified 27 base-only units, 13 under the additional stress case, and 3 additional units after a 10-unit commitment. The published development fixture and backend lockfile retained their SHA-256 hashes.
+
+Capacity is conditional on the selected scenarios, supplied commitments and fixed expiry/ID withdrawal order. The checkpoint assesses donor continuity only. The owner approved CP 3.4 after the 99 passing tests.
+
+### CP 3.5 — implemented, awaiting review
+
+Added paired monthly rolling-origin scoring, a local aggregate-only historical CLI, and development-only seven-day scoring. The complete suite passed all 105 cases in 2.96 seconds, including six evaluation regressions. CLI verification used a synthetic ZIP. Historical metrics were pending at this initial check. The monthly flag and reporting lag assumptions require source confirmation.
+
+Published development seed 1000, forecast origin 2026-12-01, rolling-mean-v1 default policy. Forecast availability was 100% for each SKU with zero insufficient origins and zero unscored days. All 240 facility–SKU origins contributed seven days each. MAE, RMSE and signed bias are synthetic tablet units/day within SKU. WAPE is a fraction. Figures are rounded to three decimals.
+
+| SKU | Scored days | MAE | RMSE | WAPE | Signed bias |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S01 | 84 | 3.185 | 3.266 | 0.319 | -3.185 |
+| S02 | 84 | 3.295 | 3.358 | 0.330 | -3.295 |
+| S03 | 84 | 2.735 | 2.887 | 0.273 | -2.735 |
+| S04 | 84 | 2.504 | 2.950 | 0.286 | -1.563 |
+| S05 | 84 | 2.132 | 2.591 | 0.245 | -1.360 |
+| S06 | 84 | 2.571 | 3.071 | 0.305 | -1.694 |
+| S07 | 84 | 2.555 | 3.031 | 0.303 | -1.459 |
+| S08 | 84 | 2.262 | 2.790 | 0.269 | -1.490 |
+| S09 | 84 | 2.823 | 3.340 | 0.323 | -2.056 |
+| S10 | 84 | 2.475 | 2.996 | 0.287 | -1.844 |
+| S11 | 84 | 2.357 | 2.807 | 0.277 | -1.576 |
+| S12 | 84 | 2.465 | 2.944 | 0.281 | -1.631 |
+| S13 | 84 | 2.536 | 3.099 | 0.300 | -1.700 |
+| S14 | 84 | 1.981 | 2.344 | 0.254 | -0.723 |
+| S15 | 84 | 2.635 | 3.160 | 0.307 | -1.899 |
+| S16 | 84 | 2.556 | 3.069 | 0.288 | -2.026 |
+| S17 | 84 | 2.463 | 2.870 | 0.288 | -1.304 |
+| S18 | 84 | 2.153 | 2.606 | 0.260 | -1.487 |
+| S19 | 84 | 2.430 | 2.995 | 0.293 | -1.325 |
+| S20 | 84 | 2.711 | 3.381 | 0.312 | -2.119 |
+
+The published fixture and backend lockfile matched their pre-checkpoint SHA-256 hashes. CP 3.5 awaits owner review.
+
+### CP 3.5 — remaining verification, awaiting owner approval
+
+The [forecast evaluation](FORECAST_EVALUATION.md) records the owner's manual Dryad run, explicit column mappings and limitations. Paired historical coverage was 32.86%. Mean per-product WAPE fell from 75.28% to 72.66% with the three-month mean. This verification used synthetic archives to test member selection and ambiguity rejection.
+
+On the published development fixture, operational base and stress forecasts covered 605 and 1,090 of 1,680 daily targets, respectively. They covered 42 and 171 of 240 facility–SKU weekly totals. The evaluation reports exceedance counts and magnitudes by SKU. The stress multiplier remained 1.30. Held-out performance remains unmeasured.
+
+All 108 tests passed in 3.15 seconds with `.venv/bin/python -m pytest -q` from `backend/`. SHA-256 values matched before and after testing and matched the repository baselines:
+
+- Published development fixture — `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72`
+- Backend lockfile — `327fa445b73df1aff27f6e7155ecd3002eb3a9f5004399b3afb12dfd9eb1e2f6`
+
+The owner approved CP 3.5 after 108 passing tests and completion of the historical and synthetic evaluations.
+
+### CP 3.6 — final Phase 3 review, closure blocked
+
+All 108 tests passed in 3.13 s. Offline lock and environment checks passed. The fixture and lockfile matched the hashes above. Git ignore checks covered raw data, environment files, keys, caches and artifacts. No ignored files were tracked. Recalculation reproduced stress coverage of 1,090/1,680 days (64.9%) and 171/240 facility–SKU weeks (71.3%) under the assumed 30% increase.
+
+- **High.** In a validated in-memory development snapshot, all 90 F03/S01 observations were changed to missing. A fresh forecast abstained. Supplying the original forecast for the same origin still returned 61 verified units for F03 → F01. The envelope does not bind the forecast to the snapshot history.
+- **Medium.** The historical CLI retries slash-date formats per row. In a synthetic US-format series for April through June, it accepted January 7 (`1/7/2026`) as July 1 and scored it against April–June.
+- **Low.** Replacing a synthetic ZIP at its path after scoring produced metrics from the first archive and the SHA-256 of its replacement.
+
+The historical totals remain owner-reported. Held-out performance remains unmeasured. CP 3.6 awaits owner direction on the findings.
+
+### CP 3.6 — three review defects corrected, awaiting approval
+
+Seven regression cases ran before implementation. Five failed and two malformed-date controls passed. After correction all 115 tests passed in 3.51 s. The published development fixture and dependency lockfile retained their CP 3.5 SHA-256 values.
+
+- The envelope recomputes donor demand from current history under the selected forecast policy. F03/S01 still supports 61 units under the original development inputs. After all 90 observations become missing in a revalidated in-memory snapshot, the old forecast yields an unassessed maximum and no withdrawal. With sufficient evidence, inconsistent forecasts and policy mismatches are rejected.
+- The historical CLI requires first-of-month US dates. January 7 stops evaluation at the offending row. Historical metrics still come from the owner's earlier run.
+- Replacing the archive path during scoring leaves the reported hash bound to the original compressed bytes. The compressed ZIP must fit in memory. The [owner rerun command](FORECAST_EVALUATION.md#historical-monthly-consumption) uses the original column mappings.
+
+Held-out performance, historical reporting lag and flag semantics remain unverified. CP 3.6 awaits owner approval.
+
+The CP 3.6 compatibility correction restored US two-digit source years alongside four-digit years, using the CP 2.3 century mapping. All 123 tests passed in 3.84 s, including the 68/69 cutoff, invalid calendar dates and rejection of January 7 in either year format. The published fixture and backend lockfile retained their CP 3.5 hashes. Verification used synthetic dates without accessing the raw archive.
+
+## CP 3.6 — Final technical approval
+
+- All 123 tests passed in 3.85 seconds.
+- Stale forecast authorization defect resolved.
+- Historical date parsing and archive provenance corrected.
+- Original and corrected historical reports are byte-for-byte identical.
+- Published synthetic fixture and dependency lockfile unchanged.
+- Raw research data remains excluded from Git.
+- CP 3.1–3.5 approved.
+- CP 3.6 technical verification approved.
+- Phase 3 closure pending pull request verification and merge.
+- Forecast uncertainty and evaluation limitations remain documented.
+- Additional expenditure: INR 0 reported.
+- Phase 4 implementation not started.
