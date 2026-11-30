@@ -1,0 +1,42 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw datasets and generated files
+datasets/raw/
+artifacts/
+logs/
+*.log
+
+# IDE and operating system
+.DS_Store
+.idea/
+.vscode/
+
+# Browser automation
+playwright-report/
+test-results/
