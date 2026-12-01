@@ -248,3 +248,141 @@ The complete backend suite passed all 181 cases in 18.02 s. The two targeted ful
 - Candidate plans remain unvalidated pending Phase 5 replay.
 - Additional expenditure: INR 0 reported.
 - Phase 5 implementation not started.
+
+## Phase 4 closed · CP 5.1 specification awaiting approval
+
+2026-12-01. The owner approved Phase 4. PR #3 merged at `41d406d`, verified in local Git history. The final Phase 4 local regression run recorded above passed all 181 cases. The 40/120 signature and 33/24 development allocations remain candidates pending independent replay.
+
+[VERIFICATION_SPEC.md](VERIFICATION_SPEC.md) defines the proposed independent seven-day network replay, matched donor checks, objective comparisons, disruption cases, evidence format and CP 5.2–5.6 acceptance gates. CP 5.1 is documentation only. The original-request wrapper, authored demonstration manifest, verifier limits, exploratory closure handling and evidence/review semantics await owner approval. No additional expenditure. Next gate is CP 5.1 approval before CP 5.2 implementation.
+
+## CP 5.1 approved · CP 5.2 deterministic network replay awaiting review
+
+The owner approved the original-request wrapper, explicit demand provenance manifest, separate bounded verifier execution, canonical evidence digest, simulated human review and exploratory blocked-route handling. The CP 5.2 authorization includes the independent network replay originally scheduled under CP 5.3.
+
+Added the local replay module and its focused tests. It reconstructs both arms from the frozen development request, checks the submitted lines against opening stock and case-specific routes, and reconciles daily site, batch and transit quantities. The Phase 4 plan entry point checks provenance before replay. Forecast and demonstration modes use distinct demand contracts.
+
+| Synthetic fixture | Returned allocation | Baseline → plan unmet units | Plan expiry units | Site/batch/day rows compared, both arms and cases |
+| --- | --- | --- | --- | ---: |
+| Signature, base / delayed | F03 40, F04 120 to F02, S01 | 160 / 160 → 0 / 0 | 0 / 0 | 196 |
+| Development seed 1000, base / stress | F03 to F01 S01 33 and F12 S19 24, both lots ending in -1 | 22 / 57 → 0 / 0 | 128 / 124 | 13,468 |
+
+All compared daily pair and batch fields matched the Phase 4 projections, including combined arrivals, consumption, closing stock, unmet demand and reserve shortfall. Per-line transit and daily network reconciliation were calculated independently. These Phase 4 outputs contain no network transit ledger for direct comparison.
+
+The complete backend suite passed **209 tests in 21.48 seconds** (181 existing, 28 new). Focused cases covered hand arithmetic, FEFO ties, same-day external and internal arrivals, expiry and rejected receipts, invalid provenance and movements, immutable inputs and fail-closed deadlines. Before and after testing, SHA-256 matched the published fixture (`0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72`) and backend lockfile (`327fa445b73df1aff27f6e7155ecd3002eb3a9f5004399b3afb12dfd9eb1e2f6`). No dependencies added or additional expenditure incurred. Candidate status remains unvalidated. Stop at CP 5.2 owner review.
+
+## CP 5.2 approved · CP 5.3 counterfactual assessment awaiting review
+
+The owner approved CP 5.2 based on 209 passing tests, 13,664 reconciled batch-day rows and matched signature and development outcomes. CP 5.3 adds matched daily comparisons, a separate donor-only replay of joint withdrawals, exact and scaled scores, independent claim and lock comparisons, and typed assessment decisions in verification.py. Both arms and all checks share one five-second cooperative deadline.
+
+Both computed candidates returned `passed_modeled_checks`. Baseline → candidate results below use equal weights for the two required cases. Costs are minor units per consolidated directed trip.
+
+| Metric | Signature (base / delayed) | Published development (base / stress) |
+| --- | --- | --- |
+| Weekly unresolved units | 160 / 160 → 0 / 0 | 22 / 57 → 0 / 0 |
+| Worst weekly site/SKU service by case | 3/7 / 3/7 → full in both | 23/42 / 23/56 → full in both |
+| Expiry units | 0 / 0 in both arms | 128 / 124 in both arms |
+| Exact normalized unmet sum | 32/93 → 0 | 1805195/16815304 → 0 |
+| Exact normalized expiry sum | 0 → 0 | 63716/319539 → 63716/319539 |
+| Scaled unmet, worst service, expiry | (3442, 4285, 0) → (0, 10000, 0) | (1076, 4107, 1996) → (0, 10000, 1996) |
+| Dispatched units, positive lines, trip cost | (0, 0, 0) → (160, 2, 200) | (0, 0, 0) → (57, 2, 200) |
+| Allocation and completed locks compared | 40/120; 8 matched | 33/24; 10 matched |
+
+All 42 signature and 3,360 development daily pair comparisons were retained. Each fixture had 28 dispatching pair/day/case checks with zero donor-only unmet demand and zero donor-only reserve shortfall. In the signature comparison, A-only 160 was rejected with reserve shortfalls of 18 and 60 on December 6 and 7. B-only 160 qualified against no transfer but left 40 unresolved at the recipient on December 4 in the delayed case. Passing fixed-plan checks establishes neither solver optimality nor real-world authorization.
+
+The full backend suite passed **230 tests in 25.64 seconds**, including 21 new CP 5.3 cases. Before and after testing, SHA-256 matched the CP 5.2 values for the development fixture and backend lockfile. No additional expenditure or dependency changes. CP 5.3 stops at owner review.
+
+## CP 5.3 approved · CP 5.4 exploratory simulation awaiting review
+
+The owner approved CP 5.3 on 230 passing tests, independent signature and development assessments, 18 matched objective locks and rejection of nearest-first donor reserve violations. CP 5.4 adds typed exploratory manifests, fixed-plan orchestration, dated risk rows, blocked-line diagnostics and optional original-byte bindings in verification.py. Each computed plan retained its required-case `passed_modeled_checks` decision. Both exploratory suites flagged review.
+
+The following assumptions were fixed before inspection of the results. Each case starts at December 1, 2026. Surge adds 10 units per day to recipient S01. The transport challenge adds two days on F04 → F02 for the signature and F03 → F01 for development. The receipt challenge delays the 80-unit R01 four days to December 7. The signature has no scoped external receipt. The combined development case applies all three changes. Closure disables the same directed edge. The expiry case shortens its allocated batch's expiry to December 2. The stale case dates that donor count November 29 against a one-day margin.
+
+| Exploratory challenge | Signature unmet units, baseline → fixed plan | Development unmet units, baseline → fixed plan |
+| --- | --- | --- |
+| Demand surge alone | 230 → 70 | Not requested separately |
+| Receipt delay alone | No scoped receipt | 43 → 21 |
+| Transport delay alone | 160 → 40 | 22 → 0 |
+| Combined disruptions | 230 → 90 | 113 → 77 |
+| Route closed | 160 → unavailable | 22 → unavailable |
+| Insufficient arrival shelf life | 460 → unavailable | 22 → unavailable |
+| Stale opening inventory | Both unavailable | Both unavailable |
+
+Closure and expiry each blocked the 120-unit signature line from F04 and the 33-unit development line from F03. No candidate shipment outcomes were reported in these cases. In executable challenges, expiry was zero in both signature arms and 128 units in both development arms. With the shortened expiry, the no-transfer baseline alone accounted for 650 expired signature units and 176 expired development units. These are synthetic challenge outcomes, with no inferred disruption probabilities.
+
+One full backend test run passed **249 tests in 27.70 seconds**, including 19 new CP 5.4 cases. Tests covered combined disruptions, blocked and stale inputs, dated donor displacement, order isolation, tampered claims and recomputed hashes, caps and timeout handling. The published development fixture and backend lockfile SHA-256 values matched the CP 5.2 baselines before and after testing. Changes are limited to verification.py, test_verification.py, VERIFICATION_SPEC.md and PROGRESS.md. No dependencies or expenditure were added. CP 5.4 stops at owner review.
+
+## CP 5.4 approved · CP 5.5 reproducible verification evidence awaiting review
+
+The owner approved CP 5.4 on 249 passing tests, exploratory simulations and semantic tamper detection. CP 5.5 adds the typed evidence builder, canonical JSON encoder and independent integrity check to verification.py. The local fixture driver reuses the established Phase 4 planner and CP 5.4 challenge definitions. Verification checks a separately retained allocation and rebuilds the packet from the frozen original. Tests include altered numerical results and exclusions with recomputed hashes, modified summary/review fields, changed allocations, reordered keyed inputs, volatile timings, rejection, abstention, blocked/null metrics and a late export.
+
+| Local packet | Canonical content SHA-256 | Export bytes | Required decision | Combined exploratory unmet, baseline → plan |
+| --- | --- | ---: | --- | --- |
+| artifacts/verification/signature.json | `3a0f257774bed3e8073e7efeac6f6b85cdd2d29d207261b4c64b949beca29c00` | 111,741 | passed_modeled_checks | 230 → 90 |
+| artifacts/verification/development.json | `21f371115d0a8a1b151e832e8cfa824bf370bbea32d948abcea0c52518932a32` | 5,541,221 | passed_modeled_checks | 113 → 77 |
+
+Both generated packets passed independent recomputation. Both overall dispositions were review_required with simulated review pending. The signature and development plans respectively shipped 160 and 57 units, with zero required-case unmet demand and zero incremental donor unmet or reserve shortfall. Eight signature and ten development locks matched. The evidence records eight and 31 dated baseline donor deficiencies, respectively, separate from four and 32 producer-reported screen exclusions. Route closure and insufficient shelf life blocked the 120-unit signature line and 33-unit development line. Stale challenges returned no arm metrics. Reproduction commands and digest boundaries are in VERIFICATION_SPEC.md.
+
+One full backend regression run passed **260 tests in 34.81 seconds**, including 11 new evidence cases. Before and after testing, SHA-256 matched the published fixture (`0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72`) and backend lockfile (`327fa445b73df1aff27f6e7155ecd3002eb3a9f5004399b3afb12dfd9eb1e2f6`). Changed source files are verification.py, scripts/verification_evidence.py, tests/test_verification.py, VERIFICATION_SPEC.md and PROGRESS.md. The two generated packets are local Git-ignored artifacts. No additional expenditure, dependencies or external services. CP 5.5 stops at owner review.
+
+## CP 5.5 approved · CP 5.6 technical review blocked
+
+The owner approved CP 5.5 on 260 reported passing tests and two verified packets. CP 5.6 found false passes in verification.py. Probes used the signature original and retained its 40/120 allocation.
+
+- **High, exact objectives.** Replacing the returned exact unmet value with JSON number `1e-400` verified the unchanged packet. Numeric decoding lost the nonzero value.
+- **High, screen and solver claims.** Empty candidate and recipient lists, or a top-level best bound of 99,999, verified the unchanged packet. Removing producer exclusions, supplying zero workers and a negative seed, or giving a FEASIBLE minimization stage a bound above its incumbent produced verified passing packets.
+- **Medium, demonstration provenance.** A future forecast window, 999 observed days and negative unused stress loads passed together.
+- **Low, reproducibility.** Equivalent policy multipliers `1.30` and `1.3000` produced different digests.
+
+One regression run passed 260 tests in 32.07 s. Both archived packets reproduced byte-for-byte. Signature/development build times were 0.140/0.867 s and verification times 0.146/0.846 s. Process peak RSS reached 245.1 MiB. Rehashed omission of a blocked finding, changed review and altered retained allocation were rejected. Review remains simulated and pending. Fixture and lockfile hashes matched CP 5.5 before and after. Raw paths were Git-excluded and untracked. Only this log changed during review. The five intended files listed under CP 5.5 await correction authorization and re-review.
+
+## CP 5.6 review corrections awaiting approval
+
+All 21 new regression cases failed before correction. They now pass, including exact underflow and rounding, candidate/recipient coverage, candidate cost, exclusions, solver metadata, minimization and maximization bounds, UNKNOWN stage claims, authored forecast history and unused demand, and decimal canonicalization. The verifier now reconstructs the producer screen independently and checks reported bounds against stage observations and applicable witnesses. The full backend suite ran once after correction, with **281 passed in 42.46 seconds**.
+
+| Regenerated packet | Canonical payload SHA-256 | Export bytes |
+| --- | --- | ---: |
+| Signature | `69928c5df9cb0ba032a527337a5350ccebbfe32a94a443e0d977f1d358f3c316` | 111,874 |
+| Development | `7e14fb946059380ca8cb45f7fcd46231ad840debf809d0e5318b0fa9ea03fe5b` | 5,541,117 |
+
+Both local packets passed independent byte-for-byte recomputation. Comparing each against a preserved CP 5.5 copy found differences only in canonical policy text, dependent digests, the checks performed and the added producer budget, best bound and completion flag. All required and exploratory ledgers, allocations, reasons, blocked lines, unavailable metrics, objectives, donor results, summaries and simulated review statuses matched. The signature retained 40/120 and development retained 33/24. Both old and corrected archived packets failed verification against a producer plan with its candidate list removed. Focused tests also rejected rebuilt passing claims with recomputed hashes.
+
+Development fixture SHA-256 `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72` and backend lockfile SHA-256 `327fa445b73df1aff27f6e7155ecd3002eb3a9f5004399b3afb12dfd9eb1e2f6` matched before and after. This correction changed backend/medequiflow/verification.py, backend/tests/test_verification.py, docs/VERIFICATION_SPEC.md and docs/PROGRESS.md, plus both ignored local evidence packets. The existing Phase 5 evidence driver remains in the intended commit set. Simulated review is pending. Replay establishes modeled outcomes and consistency of reported solver claims. Solver execution, plausible dual bounds and optimality remain independently unproven. The next gate is owner approval.
+
+## CP 5.6 final targeted re-review · corrections provisionally approved
+
+The owner provisionally approved the corrections based on 281 passing tests and 21 reproduced regressions. The targeted re-review ran 22 focused regressions, all passing in 10.54 seconds. Two independent signature probes still produced verified passing required decisions.
+
+- High. After the zero-unmet lock, the submitted allocation witnesses service 10,000. An interrupted, unlocked service stage claiming OPTIMAL at 9,999 with a null bound passed rebuilt evidence verification. That optimum contradicts a known feasible witness under the same preceding lock. The unchanged archived packet correctly failed this comparison.
+- Medium. A runtime_seconds JSON token of -1e-400 rounded to negative zero and bypassed nonnegative timing validation. Both the unchanged and rebuilt packets verified. Timing remains outside the semantic digest.
+
+Twelve other mutations failed to obtain passing required evidence, including edits to exact expiry, eligibility, exclusions, required metadata, directional bounds and authored forecasts. Equivalent multiplier encodings reproduced identical bytes and a distinct high-precision multiplier changed the digest. Both fixtures' required and exploratory case records matched the preserved CP 5.5 copies and simulated review remained pending. Fixture and lockfile hashes matched the published baselines. Git excludes raw data and local packets, with no indexed entries for either. The intended five Phase 5 files remain unchanged. Only this log was edited during re-review. Awaiting owner decision on the two findings.
+
+## CP 5.6 final two corrections · awaiting owner approval
+
+Before correction, five of eight new focused cases failed and three controls passed. After correction, all eight passed in 5.31 s. One full backend regression run passed **289 tests in 47.22 s**.
+
+Independent signature probes rejected an interrupted maximum of 9,999 service points against a feasible 10,000 and an interrupted minimum of 161 units against a feasible 160. Both rebuilt packets verified as rejected. Changing an earlier units lock to 159 excluded the retained witness from a later allocation comparison and produced abstention. The checks establish consistency with feasible witnesses only. Runtime, construction and stage durations now reject negative values before conversion. All three rejected -4.9e-923 against the archived packet and accepted positive 4.9e-923 and signed zero. Regression cases also exercised -1e-400 and nonfinite tokens.
+
+The evidence driver regenerated and verified both packets. Each matched its pre-correction archive byte for byte, including every required and exploratory outcome and the pending simulated review. Fixture and lockfile SHA-256 remained at the published values. This correction changed backend/medequiflow/verification.py, backend/tests/test_verification.py, docs/VERIFICATION_SPEC.md and docs/PROGRESS.md. The existing backend/scripts/verification_evidence.py completes the intended five-file commit scope. Both generated packets remain ignored. CP 5.6 has no remaining known technical blockers. Stop for owner approval.
+
+## CP 5.6 — Final technical approval
+
+- All 289 regression tests passed.
+- All six confirmed Phase 5 review defects resolved.
+- Producer claims and evidence integrity independently checked.
+- Authored forecast provenance and exact numerical validation corrected.
+- Contradictory optimality claims rejected using feasible witnesses.
+- Numerical underflow rejected before lossy conversion.
+- Both evidence packets reproduced byte for byte.
+- Required and exploratory modeled outcomes preserved.
+- Published fixture and dependency lockfile unchanged.
+- Raw research data and generated evidence excluded from Git.
+- CP 5.1–5.5 approved.
+- CP 5.6 technical verification approved.
+- No remaining known technical blockers identified.
+- Phase 5 closure pending pull request verification and merge.
+- Solver optimality remains independently unproven.
+- Simulated human review remains required.
+- Real-world healthcare effectiveness remains unvalidated.
+- Additional expenditure: INR 0 reported.
+- Phase 6 implementation not started.
