@@ -3,7 +3,7 @@
 Mission: improve modeled essential medicine continuity through equitable, donor-risk-aware redistribution. Tagline: Every medicine. Every community. Every tomorrow.
 
 - Read docs/PRODUCT_SPEC.md and docs/PROGRESS.md before implementing an authorized milestone. Inspect only relevant code.
-- Phase 1 specification and ContinuityProof refinement approved. Phase 2 is active; begin with environment verification only. Do not skip checkpoint gates.
+- Phase 1 specification and ContinuityProof refinement approved. Phases 2–5 are closed. CP 6.1 through CP 6.5 are approved. CP 6.6 has final technical approval. Phase 6 Git merge is pending. Await owner confirmation before Git actions or Phase 7. Do not skip checkpoint gates.
 - No additional spending, paid APIs, credits, infrastructure, or billing changes. Local development first; zero mandatory runtime LLM calls.
 - Planned stack: Python 3.12, uv, FastAPI, Pydantic, NumPy, OR-Tools CP-SAT, React/TypeScript/Vite, Tailwind/shadcn, Recharts, pytest, Vitest, Playwright, GitHub Actions; SQLite local only as needed, Docker for release. Pin dependencies after compatibility checks. Justify additions.
 - Synthetic or authorized non-sensitive data only; no employer data, patient records, clinical advice, substitutions, controlled or temperature-sensitive products, real dispatch or live hospital integrations.

@@ -730,15 +730,23 @@ def optimize(
     policy: ForecastPolicy = ForecastPolicy(), stresses: tuple[NetworkCase, ...] = (NetworkCase(id="stress"),),
     supplied_forecasts: Mapping[tuple[str, str], DailyForecast | InsufficientEvidence] | None = None,
     limits: ScreeningLimits = ScreeningLimits(), primary_only: bool = False,
+    outer_deadline: float | None = None,
 ) -> PrimaryPlan:
     """Screen a fresh snapshot and solve the requested objective stages within one shared budget."""
+    def prepare(snapshot_data, deadline):
+        return generate_candidates(snapshot_data, facilities=facilities, skus=skus, policy=policy,
+                                   stresses=stresses, supplied_forecasts=supplied_forecasts,
+                                   limits=limits, _deadline=deadline)
+
+    return _solve_with_screen(data, prepare, policy, stresses, primary_only, outer_deadline)
+
+
+def _solve_with_screen(data, prepare, policy, stresses, primary_only, outer_deadline):
     start = monotonic()
-    deadline = start + SECONDS
+    deadline = start + SECONDS if outer_deadline is None else min(start + SECONDS, outer_deadline)
     snapshot_data = data.model_copy(deep=True)
     try:
-        screen = generate_candidates(snapshot_data, facilities=facilities, skus=skus, policy=policy,
-                                     stresses=stresses, supplied_forecasts=supplied_forecasts,
-                                     limits=limits, _deadline=deadline)
+        screen = prepare(snapshot_data, deadline)
     except TimeoutError as exc:
         cases = (NetworkCase(id="base", demand_case="base"), *stresses)
         return PrimaryPlan(status="no_transfer", solver_status="NOT_RUN", reason=str(exc),
