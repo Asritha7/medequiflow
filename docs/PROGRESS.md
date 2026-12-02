@@ -386,3 +386,139 @@ The evidence driver regenerated and verified both packets. Each matched its pre-
 - Real-world healthcare effectiveness remains unvalidated.
 - Additional expenditure: INR 0 reported.
 - Phase 6 implementation not started.
+
+## Phase 5 closed · CP 6.1 API specification awaiting approval
+
+The owner approved Phase 5. Local Git history confirms PR #4 merged at `002126b`. CP 5.6 recorded 289 passing regressions in 47.22 s. That suite was not rerun for this documentation checkpoint. Modeled assessments and pending simulated review retain their Phase 5 meaning.
+
+[API_SPEC.md](API_SPEC.md) proposes the eleven /api contracts, five screen workflows, server-owned provenance and allocation binding, resource limits and CP 6.2–6.6 acceptance gates. AGENTS.md now records the active checkpoint. Fixture scope, reproducible continuation, runtime limits and checkpoint boundaries await owner approval. Documentation checks only, zero additional expenditure. Stop at CP 6.1 before dependency resolution or implementation.
+
+## CP 6.1 approved · CP 6.2 validated reads awaiting owner review
+
+Implemented the six synthetic GET endpoints, scoped catalogue revision `cp6.2-v1`, strict selectors, stable inventory pagination, typed errors and fixture integrity checks. The API and existing benchmark driver share signature opening preparation. The published fixture SHA-256 matched before and after testing: `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72`. Signature and development retain distinct snapshot digests and demand provenance.
+
+An isolated Python 3.12.16 uv trial, offline locked sync and package compatibility check passed. The runtime adds base FastAPI 0.165.0 and Uvicorn 0.55.0. Their seven new transitive pins are annotated-doc 0.0.7, anyio 4.16.0, click 8.5.1, h11 0.16.0, idna 3.20, opentelemetry-api 1.45.3 and Starlette 1.10.0. Package metadata permits Python 3.12 and declares MIT, BSD-3-Clause or Apache-2.0 licenses. All prior locked package versions were preserved. Tests use existing pytest and the standard library. The lockfile SHA-256 changed from `327fa445b73df1aff27f6e7155ecd3002eb3a9f5004399b3afb12dfd9eb1e2f6` to `2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09`.
+
+One full backend run passed **316 tests in 50.68 seconds**, including 27 API cases. Tests checked the published benchmark table, unavailable held-out status, signature donor breach, scoped data, immutable source bytes, invalid fixtures, streamed bodies and error schemas. A loopback Uvicorn process started, served all six GET routes including scoped reads for both profiles and the OpenAPI schema, and completed application shutdown.
+
+Changed files in backend are pyproject.toml, uv.lock, medequiflow/api.py, medequiflow/api_service.py, medequiflow/synthetic.py, scripts/benchmark_optimization.py and tests/test_api.py. Documentation changes are API_SPEC.md and PROGRESS.md. Benchmark outcomes cover seven simulated days and two planning fixtures. Held-out outcomes and clinical effectiveness remain unassessed. CP 6.2 stops for owner review before CP 6.3.
+
+## CP 6.1 and CP 6.2 approved · CP 6.3 awaiting owner review
+
+The owner approved both checkpoints after specification review, 316 reported passing tests, targeted source-diff inspection and eight successful manual HTTP checks across the two profiles.
+
+CP 6.3 adds POST /api/forecast and POST /api/optimize. Development F01/S01 first had modeled unmet demand on December 4 in base (19 units over the week) and December 3 under assumed stress (33). The F03/S01 envelope to F01 was 61 tablets. The signature profile returned 422 for historical forecasting. An insufficient-history test fixture returned the observation counts and reason, empty projections and a null envelope.
+
+Both synthetic optimizer responses matched the domain allocations and objective records. The signature candidate sent 40 and 120 S01 tablets from F03 and F04 to F02. Development sent 33 S01 tablets to F01 and 24 S19 tablets to F12, both from F03. The one-worker solves completed eight and ten objective stages respectively. Both returned zero modeled unmet objective points and candidate_unvalidated. Independent verification remains mandatory.
+
+The complete backend suite ran once with **342 passed in 57.48 seconds**, including 26 additional API cases. Checks covered separate-process decision regeneration, changed original and allocation identities, interrupted solver fallback, byte and concurrency limits, worker deadline cleanup, private snapshots and repeated signature preparation. API integration checks used ASGI transport and local worker processes. Deployment capacity and held-out outcomes remain unmeasured.
+
+Changed for CP 6.3 in backend: medequiflow/api.py, api_service.py, planning_fixtures.py, optimization.py and synthetic.py, scripts/benchmark_optimization.py and verification_evidence.py, and tests/test_api.py. Documentation: API_SPEC.md and PROGRESS.md. Before and after verification the published fixture SHA-256 was `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72` and the approved CP 6.2 lockfile SHA-256 was `2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09`. No additional expenditure. CP 6.4 requires separate owner approval.
+
+## CP 6.3 approved · CP 6.4 awaiting owner review
+
+The owner approved CP 6.3 based on 342 reported passing tests, reproduced allocations, decision regeneration, resource limits and fixture isolation. CP 6.4 adds POST /api/validate and POST /api/simulate. The independent engine assesses the regenerated original and bound producer plan, then replays the fixed allocations for the selected registered challenges. Both responses retain pending simulated human review and explicitly deny dispatch authority.
+
+| Modeled outcome | Signature | Development |
+| --- | --- | --- |
+| Required independent assessment | passed_modeled_checks | passed_modeled_checks |
+| Weekly unmet units, baseline → candidate by required case | base 160 → 0, delayed 160 → 0 | base 22 → 0, stress 57 → 0 |
+| Daily matched pair rows / donor-only rows | 42 / 28 | 3,360 / 28 |
+| Combined disruption unmet units, baseline → candidate | 230 → 90 | 113 → 77 |
+| Closure and expiry | 120-unit F04 line blocked, candidate metrics null | 33-unit F03 line blocked, candidate metrics null |
+| Stale inventory | rejected, both arms null | rejected, both arms null |
+
+Both required donor-only replays had zero daily unmet demand and reserve shortfall. A test-only 160-unit single-donor signature proposal was rejected with F03 reserve shortfalls of 18 and 60 on December 6 and 7. Both complete exploratory suites flagged review. Their serialized JSON bodies measured 48,443 bytes for signature and 3,291,634 bytes for development under the 4 MiB cap.
+
+The full backend suite ran once with **366 passed in 69.73 seconds**, including 24 additional API cases. Tests covered full and selected suites, exact binding and substitution, incomplete regeneration, false producer claims, abstention, donor breaches, blocked and stale cases, deadline exhaustion, response limits and fixture isolation. API checks used local ASGI requests and fresh worker processes. Held-out outcomes and deployment capacity remain unmeasured.
+
+Changed files for CP 6.4 are backend/medequiflow/api.py, api_service.py, verification.py, backend/tests/test_api.py, docs/API_SPEC.md and docs/PROGRESS.md. The published fixture and dependency lockfile SHA-256 values matched their CP 6.3 values before and after testing. No added dependencies or expenditure. CP 6.5 requires owner approval.
+
+## CP 6.4 approved · CP 6.5 evidence API awaiting owner review
+
+The owner approved CP 6.4 on 366 reported passing tests, reproduced independent assessments, combined-disruption outcomes and fail-closed continuation checks. POST /api/reports regenerates the selected decision and verifies the canonical packet against the frozen original, independently retained allocation and registered suite. Full and single-challenge requests support JSON or the exact numerical summary. Both full suites reproduced the published CP 5.6 content digests.
+
+| Full suite | Canonical payload SHA-256 | JSON export bytes | Summary UTF-8 bytes |
+| --- | --- | ---: | ---: |
+| Signature | `69928c5df9cb0ba032a527337a5350ccebbfe32a94a443e0d977f1d358f3c316` | 111,874 | 1,433 |
+| Development | `7e14fb946059380ca8cb45f7fcd46231ad840debf809d0e5318b0fa9ea03fe5b` | 5,541,117 | 1,453 |
+
+Local spot measurements on Darwin arm64 used one fresh ASGI parent per row and one fresh worker per POST. Latency spans ASGI admission through body delivery, including process launch, regeneration, export and recomputation. Peak RSS uses the operating system's per-process high-water marks. The parent and worker measurements are separate and their peaks may occur at different times.
+
+| Request | HTTP status | Response bytes | Latency (s) | Parent peak MiB | Worker peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Signature JSON | 200 | 111,874 | 0.818 | 107.83 | 164.02 |
+| Signature summary | 200 | 1,433 | 0.816 | 107.92 | 163.98 |
+| Development JSON | 500 output_limit | 146 | 2.611 | 107.91 | 228.06 |
+| Development summary | 200 | 1,453 | 2.695 | 107.92 | 228.53 |
+| Development summary plus seven simultaneous development inventory reads | 200 for all eight | 1,453 for summary | 2.725 for summary | 362.17 | 228.11 |
+
+The 4 MiB cap applies to the requested representation. Oversized JSON returns only a typed error. The bounded summary remains independently verified and available. These local observations do not establish deployment capacity. Evidence remains synthetic, unsigned and pending simulated human review.
+
+One complete backend regression run passed **389 tests in 99.02 seconds**, including 23 additional API cases. Focused checks covered fresh-process reproduction, exact summary agreement, rehashed numerical tampering, changed review text, unsupported selectors, incomplete regeneration, oversized JSON, safe read errors, shared deadlines, concurrent admission, cancellation, disconnect and fixture isolation. Two fresh processes also independently verified both complete exports before the transport size check. Their whole-envelope SHA-256 values matched on both runs: signature `630da3a939591fdee4b30c1684df1f1424f799e5506da84705eded0b624d85de`, development `e2ccb7a7e24308d34abf6c599e670d1c994bedd53ed8af94c2202ef0dcb0b508`.
+
+The published development fixture and backend lockfile SHA-256 values before and after verification matched the CP 6.3 values recorded above. CP 6.5 changed backend/medequiflow/api.py, api_service.py and verification.py, backend/tests/test_api.py, docs/API_SPEC.md and docs/PROGRESS.md. No added dependencies or expenditure. CP 6.6 awaits owner approval.
+
+## CP 6.5 approved · CP 6.6 technical integration review
+
+The owner approved CP 6.5 on 389 reported passes, canonical reproduction, oversized-export rejection and worker-cleanup checks. CP 6.6 reviewed all nine modified and five untracked files relative to the merged Phase 5 baseline at `002126b`. Only this log changed during review. Phase 6 closure awaits an owner decision.
+
+- **High — response delivery and admission.** The worker cleanup path kills and reaps abandoned children before readmission. Delivery has a separate gap. In api.py, ReadAdmission releases the heavy slot when the response task finishes. Starlette sends the whole body in one message. Locked Uvicorn 0.55.0 h11 checks flow control before writing that message and returns without waiting for the final write to drain. A controlled buffered-transport check through the actual Uvicorn send method and admission middleware finished with 131,115 bytes retained, writing paused and the heavy slot free. The five-second write deadline therefore does not cover that retained output. This check establishes the transport behavior, not peak deployment memory.
+- **Medium — generated client contracts.** OpenAPI permits explicit null for forecast destination and simulation/report challenge_id. POST admission requires a string when present and returns 422 for null. Clients can omit these selectors successfully.
+- **Medium — selector errors.** A syntactically valid unknown profile returns 404 on optimize and 422 inside a validate plan reference. PlanRef validates its enum before catalogue lookup. The general unknown-ID rule specifies 404. A retired revision correctly returned 409.
+- **Low — checkpoint documentation.** AGENTS.md still directs work to stop before CP 6.2, and the API specification introduction describes CP 6.5 as awaiting review.
+
+One full backend run on Darwin arm64 with Python 3.12.16 passed **389 tests in 98.72 s**. One real loopback Uvicorn process served all eleven routes and OpenAPI, exercised the API calls for all five planned screens, and shut down cleanly. Both profiles completed optimize → validate → simulate → reports. Signature allocated 40/120 units and development 33/24. Both required assessments passed modeled checks with zero incremental donor unmet and reserve shortfall. Simulation preserved required results, flagged exploratory risk, retained blocked lines and null candidate metrics, and left both arms unavailable for stale inventory. Simulated human review remains pending.
+
+The source comparison found the original objective ordering, constraints, replay logic, scenario values and benchmark comparators intact. The shared fixture adapters prepare the same openings, authored loads and operational forecasts on private data. The planner and verifier clamp existing processing budgets to the outer deadline. Regressions exercised exact regeneration, frozen originals, independent receipts, incomplete decisions, safe errors, duplicate keys/parameters, caps, contention, cancellation, disconnect and worker reaping. Published benchmark measurements were reused.
+
+Both independently verified packets matched their Phase 5 archives byte for byte. The loopback signature JSON matched the published envelope hash and its 1,433-byte summary exactly. Full development JSON (5,541,117 bytes) returned only the 146-byte HTTP 500 output_limit error under the 4 MiB cap. Its full verified summary was 1,453 bytes. HTTP summary unmet totals and unavailable arms agreed with the simulation for every challenge on both profiles. Streamed oversized input returned 413 and a duplicate query key returned 400.
+
+For Phases 8–9, carry forward the CP 6.5 RSS measurements as a deployment risk. Under eight concurrent requests the API process reached 362.17 MiB and the report worker 228.11 MiB. The largest isolated worker observation was 228.53 MiB. These separate per-process high-water marks do not establish a simultaneous peak. Deployment capacity, held-out outcomes and clinical effectiveness remain unmeasured.
+
+Fixture SHA-256 `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72` and lockfile SHA-256 `2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09` matched the approved values before and after testing. The offline lock and installed-package compatibility checks passed. All previous pins survived and installed package versions matched the lock. Git excludes raw data and generated evidence, with no indexed paths in either directory. Inspection of the intended files and a credential-pattern scan found no credentials, raw records or generated outputs. No files were staged.
+
+Intended Phase 6 commit files (14), relative to the repository root:
+
+```text
+AGENTS.md
+backend/medequiflow/api.py
+backend/medequiflow/api_service.py
+backend/medequiflow/optimization.py
+backend/medequiflow/planning_fixtures.py
+backend/medequiflow/synthetic.py
+backend/medequiflow/verification.py
+backend/pyproject.toml
+backend/scripts/benchmark_optimization.py
+backend/scripts/verification_evidence.py
+backend/tests/test_api.py
+backend/uv.lock
+docs/API_SPEC.md
+docs/PROGRESS.md
+```
+
+Stop at CP 6.6 for owner approval of finding disposition before corrections or Phase 7.
+
+## CP 6.6 review corrections · awaiting final owner approval
+
+Eight new focused cases failed against the pre-correction implementation. In three real loopback Uvicorn h11 runs, a client withheld reads from a 1 MiB response. A second heavy request received HTTP 200 while the server's asyncio transport still held 917,548 to 950,316 bytes. The other cases reproduced nullable POST schemas, divergent unknown-profile errors and stale checkpoint text.
+
+The documented single-process Uvicorn command selects the pinned h11 delivery adapter. It holds the HTTP cycle open during the final body write, uses zero asyncio write watermarks, waits for flow control and checks the transport buffer before completing the response. Write cancellation or timeout aborts the transport and waits for connection loss. Bare ASGI serving without this adapter refuses heavy work with typed 503. This guarantee ends at the server's user-space transport buffer. Kernel queues, network transit and client receipt are unverified. The separate five-second write and 20-second processing deadlines, worker termination/reaping and 4 MiB response ceiling remain in force.
+
+The corrected loopback regressions observed backpressure and HTTP 503 on a second heavy request. Each exercised subsequent admission after one of three endings: resumed reads drained the buffer, a non-reading client exhausted the five-second deadline, or the peer disconnected. Each asserted zero remaining transport bytes and HTTP 200 on the next heavy request. Two additional controls cover the inventory selector schema and missing-adapter rejection. The eight original regressions passed after correction, and the expanded focused selection passed **30 tests in 13.57 s**. One complete backend run passed **399 tests in 104.34 s**.
+
+Optional selectors now advertise a string when present. Omission retains the documented defaults and explicit null or malformed POST selectors return 422. Direct and nested unknown profiles return matching typed 404 errors. Obsolete revisions and mismatched decisions retain their distinct 409 codes. AGENTS.md and API_SPEC.md now identify CP 6.6 as awaiting final approval.
+
+A separate loopback Uvicorn process exercised both profiles through the documented adapter and shut down cleanly. Signature retained the 40/120 split and development retained 33/24. Required assessments passed modeled checks and the exploratory results remained subject to simulated review. Both independently recomputed packets matched the archived Phase 5 bytes and the previously recorded whole-envelope SHA-256 values. Full development JSON returned only a 146-byte output_limit error and its complete 1,453-byte summary remained available. Fixture and lockfile SHA-256 matched the approved values recorded above before and after verification.
+
+Correction files are AGENTS.md, backend/medequiflow/api.py, backend/medequiflow/api_service.py, backend/tests/test_api.py, backend/tests/test_api_delivery.py, docs/API_SPEC.md and docs/PROGRESS.md. The new loopback test file brings the intended Phase 6 set to 15 files. The per-process RSS observations remain a Phase 8–9 deployment risk. No remaining technical blocker identified for these findings. Phase 6 closure requires final owner approval.
+
+## CP 6.6 final technical approval · Phase 6 Git merge pending
+
+The owner approved the three corrections. Final closure checks found no remaining material issue. Acceptance reuses the completed 399-test run, 30 focused passes, real loopback verification and byte-identical canonical evidence.
+
+The documented startup command resolved the application and DeliveryProtocol from the locked environment. Frontend integration and deployment must use that command. OpenAPI contains six GET and five POST operations. All five POST paths share the pre-admission guard and return typed 503 delivery_unavailable without the adapter. Delivery ends at server-side asyncio buffer drainage or connection cleanup. Kernel delivery and client receipt remain unverified.
+
+The development fixture SHA-256 matched `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72` and the backend lockfile matched `2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09`. The intended scope is the 14 files enumerated in the integration review plus backend/tests/test_api_delivery.py. Nine tracked modifications and six new files are unstaged on feat/backend-api at 002126b. Tracked and untracked whitespace checks passed. Ignore-rule and index checks covered raw data, secret files, environments and generated artifacts. A credential-pattern scan of the intended files found no matches.
+
+Full development JSON exceeds the 4 MiB response cap. Its verified summary remains available. The separate process RSS high-water marks remain a Phase 8–9 deployment risk. Evidence remains synthetic and review simulated. Phase 6 is technically approved. Git merge and subsequent work await owner confirmation.

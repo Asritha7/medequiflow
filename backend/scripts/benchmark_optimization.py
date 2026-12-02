@@ -8,38 +8,15 @@ import sys
 from time import monotonic
 
 from medequiflow import optimization as opt
-from medequiflow.forecasting import ForecastPolicy, forecast
-from medequiflow.models import Route
-from medequiflow.synthetic import OUTPUT
-from medequiflow.validation import digest, load_dataset, validate
+from medequiflow.planning_fixtures import signature_screen
+from medequiflow.synthetic import OUTPUT, apply_signature_opening
+from medequiflow.validation import load_dataset
 
 
 def signature(data, opening=120):
     """Author the approved three-site scope on an in-memory development snapshot."""
-    s = data.snapshot
-    amounts = {"F02": opening, "F03": 500, "F04": 700}
-    for row in s.inventory:
-        if row.facility in amounts and row.batch.startswith(row.facility + "-S01-"):
-            row.quantity = amounts[row.facility] if row.batch.endswith("-0") else 0
-    for f in s.facilities:
-        if f.id in amounts:
-            f.reserve_units_per_sku = 0 if f.id == "F02" else 100
-    s.routes.append(Route(source="F04", destination="F02", lead_days=3, cost_minor_units=100, available=True))
-    data.snapshot_hash = digest(s)
-    validate(data)
-    policy = ForecastPolicy()
-    vectors = {"F02": (40,)*7, "F03": (43,)*6 + (42,), "F04": (50,)*7}
-    predictions = {}
-    for site, vector in vectors.items():
-        history = (r for r in s.history if (r.facility, r.sku) == (site, "S01"))
-        # Projection uses the existing dated record shape. Both vectors here are
-        # authored loads, independent of the history-derived estimate or targets.
-        template = forecast(history, s.reference_date, policy)
-        predictions[site, "S01"] = template.model_copy(update={"base_units": vector, "assumed_stress_units": vector})
-    cases = (opt.NetworkCase(id="base", demand_case="base"), opt.NetworkCase(
-        id="delayed", demand_case="base", transit_delays=(opt.TransitDelay(source="F04", destination="F02", days=1),)))
-    return lambda deadline: opt._screen_predictions(data, sorted(amounts), predictions, cases, policy,
-                                                   opt.ScreeningLimits(), deadline)
+    apply_signature_opening(data, opening)
+    return signature_screen(data)
 
 
 def greedy(snapshot, screen, strategy):

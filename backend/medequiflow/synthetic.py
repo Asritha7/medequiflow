@@ -13,6 +13,23 @@ REFERENCE = date(2026, 12, 1)
 OUTPUT = Path(__file__).resolve().parents[2] / "datasets/synthetic/development.json"
 
 
+def apply_signature_opening(data: Dataset, opening: int = 120) -> None:
+    """Apply the benchmark opening to a caller-owned private snapshot."""
+    s = data.snapshot
+    amounts = {"F02": opening, "F03": 500, "F04": 700}
+    for row in s.inventory:
+        if row.facility in amounts and row.batch.startswith(row.facility + "-S01-"):
+            row.quantity = amounts[row.facility] if row.batch.endswith("-0") else 0
+    for f in s.facilities:
+        if f.id in amounts:
+            f.reserve_units_per_sku = 0 if f.id == "F02" else 100
+    route = Route(source="F04", destination="F02", lead_days=3, cost_minor_units=100, available=True)
+    if route not in s.routes:
+        s.routes.append(route)
+    data.snapshot_hash = digest(s)
+    validate(data)
+
+
 def weekly(facility: str, sku: str, daily: int) -> Demand:
     return Demand(facility=facility, sku=sku, units=[daily] * 7)
 

@@ -643,9 +643,14 @@ def assess(original: OriginalRequest, allocations: bytes) -> Assessment:
     return _bounded_assessment(original, allocations, with_claims=False)
 
 
-def assess_plan(original: OriginalRequest, plan: bytes) -> Assessment:
+def _verification_deadline(outer_deadline):
+    limit = monotonic() + 5.0
+    return min(limit, outer_deadline) if outer_deadline is not None else limit
+
+
+def assess_plan(original: OriginalRequest, plan: bytes, *, outer_deadline: float | None = None) -> Assessment:
     """Assess a Phase 4 candidate and compare its published numerical claims."""
-    return _bounded_assessment(original, plan, with_claims=True)
+    return _bounded_assessment(original, plan, with_claims=True, deadline=_verification_deadline(outer_deadline))
 
 
 def _bounded_assessment(original, candidate, *, with_claims, deadline=None):
@@ -1243,9 +1248,9 @@ def _explore(n, c, deadline):
 
 
 def simulate_plan(original: OriginalRequest, plan: bytes, exploration: bytes, *,
-                  binding: SimulationBinding | None = None) -> Simulation:
+                  binding: SimulationBinding | None = None, outer_deadline: float | None = None) -> Simulation:
     """Assess required cases first, then stress the fixed lines under one five-second budget."""
-    return _simulate_plan(original, plan, exploration, binding=binding, deadline=monotonic() + 5.0)
+    return _simulate_plan(original, plan, exploration, binding=binding, deadline=_verification_deadline(outer_deadline))
 
 
 def _simulate_plan(original, plan, exploration, *, binding, deadline):
@@ -1467,9 +1472,10 @@ def _render_evidence(payload):
     return "\n".join(lines)
 
 
-def build_evidence(original: OriginalRequest, plan: bytes, exploration: bytes | None = None) -> VerificationEvidence:
+def build_evidence(original: OriginalRequest, plan: bytes, exploration: bytes | None = None, *,
+                   outer_deadline: float | None = None) -> VerificationEvidence:
     """Build from independently supplied input bytes. No supplied Assessment is accepted."""
-    return _build_evidence(original, plan, exploration, monotonic() + 5.0)
+    return _build_evidence(original, plan, exploration, _verification_deadline(outer_deadline))
 
 
 def _build_evidence(original, plan, exploration, deadline):
@@ -1582,9 +1588,9 @@ def _build_evidence(original, plan, exploration, deadline):
 
 
 def verify_evidence(raw: bytes, original: OriginalRequest, plan: bytes, allocations: bytes,
-                    exploration: bytes | None = None) -> VerificationEvidence:
+                    exploration: bytes | None = None, *, outer_deadline: float | None = None) -> VerificationEvidence:
     """Verify the canonical packet and summary by recomputation; return the recomputed result."""
-    deadline = monotonic() + 5.0
+    deadline = _verification_deadline(outer_deadline)
     require(type(raw) is bytes and len(raw) <= _EVIDENCE_LIMIT, "evidence byte limit")
     inputs = (original.dataset, original.manifest, plan, allocations) + (() if exploration is None else (exploration,))
     require(all(type(b) is bytes for b in inputs) and sum(map(len, inputs)) <= _EVIDENCE_LIMIT, "integrity input limit")
