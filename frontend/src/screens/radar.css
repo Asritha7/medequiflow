@@ -1,0 +1,39 @@
+.radar { display: grid; gap: 1.25rem; min-width: 0; }
+main:has(.radar), main:has(.signature-radar) { padding-top: clamp(1.5rem,3vw,3rem); }
+main:has(.radar) .lede { margin-bottom: 1.25rem; }
+.radar-panel { background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: .9rem; min-width: 0; padding: clamp(1rem,2.4vw,1.75rem); }
+.radar-panel p { color: var(--muted-foreground); margin-block: .55rem; }
+.signature-radar .badge, .envelope-panel .badge { display: inline-flex; margin-bottom: .5rem; }
+.radar-selectors { display: flex; flex-wrap: wrap; align-items: end; gap: .85rem; }
+.radar-selectors label { display: grid; flex: 1 1 11rem; gap: .3rem; min-width: 0; }
+.radar-selectors select { min-width: 0; width: 100%; }
+.radar-actions, .radar-key { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.radar-link { color: var(--primary); text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.case-grid, .radar-counts { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: .65rem; overflow: hidden; margin-block: 1rem; }
+.case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.case-grid > div, .radar-counts > div { background: var(--muted); color: var(--foreground); padding: .85rem 1rem; }
+.case-grid strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.case-grid strong small { font-size: .9rem; font-weight: 500; }
+.case-grid h3, .radar figure figcaption { font-weight: 650; }
+.case-grid p, .radar-key, .radar-counts dt { font-size: .86rem; }
+.radar figure { margin-block: 1.5rem; }
+.radar-key { color: var(--chart-label); margin-block: .35rem; }
+.radar-key span:nth-child(2) { color: var(--chart-candidate); }
+.radar-plot { width: 100%; height: clamp(200px,24vw,280px); font-size: .8rem; }
+.radar-counts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.radar-counts dd, .maximum strong { font-weight: 650; font-variant-numeric: tabular-nums; }
+.radar-panel summary { cursor: pointer; padding-block: .65rem; min-height: 44px; color: var(--primary); font-weight: 600; }
+.radar-panel details { border-top: 1px solid var(--border); margin-top: .85rem; }
+.radar-panel code { overflow-wrap: anywhere; }
+.radar-scroll { overflow-x: auto; margin-bottom: .8rem; }
+.radar-scroll table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.radar-scroll caption { text-align: left; font-weight: 650; padding-block: .6rem; }
+.radar-scroll th, .radar-scroll td { text-align: right; padding: .45rem .55rem; border-bottom: 1px solid var(--border); }
+.radar-scroll th:first-child { white-space: nowrap; text-align: left; }
+.radar-scroll thead { background: var(--muted); }
+.maximum strong { display: block; font-size: 1.55rem; color: var(--primary); }
+@media (max-width: 639px) {
+  .case-grid { grid-template-columns: 1fr; }
+  .radar-counts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .radar-selectors { display: grid; }
+}
