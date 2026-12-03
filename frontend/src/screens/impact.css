@@ -1,0 +1,8 @@
+.impact-arms > div:last-child { border-top:3px solid var(--chart-candidate); }
+.impact-arms > div:first-child { border-top:3px solid var(--chart-baseline); }
+.impact-arms strong { font-size:clamp(1.75rem,4vw,2.7rem); letter-spacing:-.04em; }
+.impact .export-panel { border-inline-start:4px solid var(--primary); }
+.impact .secondary { background:var(--card); color:var(--primary); border:1px solid var(--input); }
+.delivered,.benchmark-notes { margin-top:1rem; padding:1rem; background:var(--muted); border-radius:.65rem; }
+.impact .report-summary { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:1rem; font-size:.9rem; line-height:1.65; }
+.impact .planner-controls > label { min-width:0; }

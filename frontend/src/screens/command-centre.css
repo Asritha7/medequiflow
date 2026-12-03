@@ -1,0 +1,60 @@
+main:has(.command) { padding-top: clamp(1.5rem, 3vw, 3rem); }
+main:has(.command) .lede { margin-bottom: 1.5rem; }
+.command { display: grid; gap: 1.25rem; min-width: 0; }
+.network-overview, .ledger, .network-catalogues details {
+  min-width: 0; background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: .85rem;
+}
+.network-metrics { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--rail); color: var(--rail-text); border-radius: .8rem .8rem 0 0; }
+.network-metrics div { padding: 1rem clamp(.8rem, 2vw, 2rem); }
+.network-metrics dt { font-size: .9rem; }
+.network-metrics dd { font-size: clamp(1.75rem, 3vw, 2.7rem); line-height: 1.2; font-weight: 640; color: var(--rail-accent); }
+.command dd, .quantity, .ledger-pagination, .command time { font-variant-numeric: tabular-nums; }
+.command summary { cursor: pointer; min-height: 44px; align-content: center; }
+.provenance { padding: 0 1.25rem; font-size: .9rem; }
+.provenance dl { display: grid; gap: .8rem; grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: .5rem; }
+.provenance dt, .ledger p, .ledger-pagination, .network-catalogues li span, .ledger td small { color: var(--muted-foreground); }
+.provenance dd { overflow-wrap: anywhere; }
+.provenance p { margin-bottom: 1rem; }
+.ledger-heading, .ledger-filters, .ledger-pagination, .ledger-empty { padding: 1rem 1.25rem; }
+.ledger-heading { border-inline-start: .25rem solid var(--primary); margin-top: 1rem; padding-block: 0; }
+.ledger-heading p { font-size: .9rem; margin-top: .25rem; }
+.ledger-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.ledger-filters label { display: grid; min-width: 0; flex: 1 1 9rem; gap: .25rem; }
+.ledger-filters select { min-width: 0; max-width: 100%; width: 100%; }
+.command .button.secondary { background: var(--card); color: var(--primary); border: 1px solid var(--input); }
+.command .button:disabled { background: var(--muted); color: var(--muted-foreground); border-color: var(--border); }
+.ledger-scroll { overflow-x: auto; }
+.ledger table { border-collapse: collapse; width: 100%; font-size: .9rem; text-align: left; }
+.ledger th { background: var(--muted); color: var(--muted-foreground); font-size: .8rem; font-weight: 650; }
+.ledger td, .ledger th { padding: .65rem .85rem; border-block: 1px solid var(--border); vertical-align: top; }
+.ledger td small, .radar-context { display: block; }
+.ledger td details summary { color: var(--primary); font-weight: 650; min-height: 44px; }
+.ledger td details:not([open]) summary { margin-top: -.45rem; }
+.ledger td .badge { display: inline-flex; }
+.ledger td time { white-space: nowrap; }
+.quantity { font-weight: 650; }
+.quantity small { font-weight: 400; }
+.lot-detail { max-width: 24ch; font-size: .85rem; }
+.lot-detail a, .command-link, .network-catalogues button { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+.lot-detail a, .command-link { display: inline-flex; align-items: center; min-height: 44px; }
+.ledger-pagination { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; font-size: .875rem; }
+.ledger-pagination div { display: flex; gap: .5rem; }
+.network-catalogues { display: grid; align-items: start; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.network-catalogues details { padding: .25rem 1rem; }
+.network-catalogues summary { font-weight: 650; }
+.network-catalogues ul { max-height: 22rem; overflow: auto; }
+.network-catalogues li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .875rem; }
+.network-catalogues li span { grid-column: 1; }
+.network-catalogues button { grid-area: 1 / 2 / span 2; min-height: 44px; cursor: pointer; }
+@media (max-width: 639px) {
+  .command { gap: 1rem; }
+  .network-metrics dt { font-size: .8rem; }
+  .network-metrics div { padding: .75rem .5rem; }
+  .provenance dl, .network-catalogues { grid-template-columns: 1fr; }
+  .ledger table, .ledger tbody { display: block; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ledger tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem .75rem; padding: .75rem 1rem; border-block-start: 1px solid var(--border); }
+  .ledger td { border: 0; padding: 0; overflow-wrap: anywhere; }
+  .ledger td::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--muted-foreground); }
+  .ledger td .badge { margin-top: .2rem; }
+}
