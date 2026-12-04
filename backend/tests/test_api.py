@@ -289,6 +289,8 @@ def test_insufficient_history_projection_abstains(monkeypatch):
     ("forecast", "development", dict(facility="F03", sku=1), 422),
     ("optimize", "development", dict(decision_digest="0"*64), 422),
     ("optimize", "held_out", {}, 404),
+    ("optimize", "development", dict(_offline_origin=True, seed=9000), 422),
+    ("forecast", "held_out", dict(facility="F03", sku="S01"), 404),
 ])
 def test_heavy_selector_errors(operation, profile, fields, status):
     actual, body = post(operation, profile, **fields)
