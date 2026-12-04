@@ -446,7 +446,7 @@ def replay_plan(original: OriginalRequest, plan: bytes) -> tuple[MatchedCase, ..
     return _replay(original, plan, with_claims=True)
 
 
-def _replay(original, candidate, *, with_claims, assessment=False, deadline=None):
+def _replay(original, candidate, *, with_claims, assessment=False, deadline=None, offline_origin=False):
     if deadline is None:
         deadline = monotonic() + 5.0
     blobs = original.dataset, original.manifest, candidate
@@ -457,9 +457,9 @@ def _replay(original, candidate, *, with_claims, assessment=False, deadline=None
     payload = _check_json(candidate, deadline)
     _time(deadline)
     data = Dataset.model_validate_json(original.dataset)
-    validate(data)
+    validate(data, offline_origin=offline_origin)
     s = data.snapshot
-    require(s.split == "development" and s.reference_date == req.origin and data.snapshot_hash == req.snapshot_hash,
+    require((offline_origin or s.split == "development") and s.reference_date == req.origin and data.snapshot_hash == req.snapshot_hash,
             "original snapshot provenance mismatch")
     sites = unique(s.facilities, "id")
     skus = unique(s.skus, "id")
@@ -653,11 +653,12 @@ def assess_plan(original: OriginalRequest, plan: bytes, *, outer_deadline: float
     return _bounded_assessment(original, plan, with_claims=True, deadline=_verification_deadline(outer_deadline))
 
 
-def _bounded_assessment(original, candidate, *, with_claims, deadline=None):
+def _bounded_assessment(original, candidate, *, with_claims, deadline=None, offline_origin=False):
     if deadline is None:
         deadline = monotonic() + 5.0
     try:
-        result = _replay(original, candidate, with_claims=with_claims, assessment=True, deadline=deadline)
+        result = _replay(original, candidate, with_claims=with_claims, assessment=True, deadline=deadline,
+                         offline_origin=offline_origin)
     except _MovementError as exc:
         result = Assessment("rejected", (exc.finding,))
     except _Unavailable as exc:
@@ -1138,11 +1139,16 @@ def _scenario_network(original, plan, required, challenges, deadline):
     for row in required.daily:
         if row.case == "base":
             base_week[row.baseline.facility, row.baseline.sku].append(row.baseline.demand)
+    lines = _AllocationReceipt.model_validate_json(plan).allocations
+    return _scenario_inputs(s, req, base_week, lines, challenges, deadline)
+
+
+def _scenario_inputs(s, req, base_week, lines, challenges, deadline):
     pairs = sorted(base_week)
     batches = unique(s.batches, "id")
     opening = {(r.facility, r.batch): r.quantity for r in s.inventory if (r.facility, batches[r.batch].sku) in base_week}
     # Read only decision lines here. Required assessment already checked all plan claims.
-    lines = sorted(_AllocationReceipt.model_validate_json(plan).allocations, key=lambda a: (a.source, a.destination, a.batch))
+    lines = sorted(lines, key=lambda a: (a.source, a.destination, a.batch))
     receipts = {r.id: r for r in s.receipts if (r.facility, r.sku) in base_week and r.status == "confirmed"}
     local = set(opening)
     local.update((r.facility, r.batch) for r in receipts.values() if (r.arrival - req.origin).days < 7)
@@ -1160,14 +1166,14 @@ def _scenario_network(original, plan, required, challenges, deadline):
                             {f.id: f.reserve_units_per_sku for f in s.facilities}, base_week, tuple(lines))
 
 
-def _explore(n, c, deadline):
+def _explore(n, c, deadline, *, realized_week=False):
     additions = unique(c.extra_demand, "facility", "sku")
     receipt_delays = unique(c.receipt_delays, "receipt_id")
     delays = unique(c.transport_delays, "source", "destination")
     closures = unique(c.closures, "source", "destination")
     changes = unique(c.expiry, "batch")
     timestamps = unique(c.inventory_dates, "facility", "batch")
-    require(any((additions, receipt_delays, delays, closures, changes, timestamps)), "empty exploratory challenge")
+    require(realized_week or any((additions, receipt_delays, delays, closures, changes, timestamps)), "empty exploratory challenge")
     require(additions.keys() <= n.base_week.keys() and all(any(r.units) for r in additions.values()),
             "invalid scoped demand surge")
     require(receipt_delays.keys() <= n.receipts.keys(), "unknown or out-of-scope confirmed receipt")

@@ -73,7 +73,7 @@ class Screening(Record):
     snapshot_hash: str
     snapshot_version: str
     policy_version: str
-    split: Literal["development"]
+    split: Literal["development", "held_out"]
     seed: Units
     origin: date
     policy: ForecastPolicy
@@ -125,19 +125,19 @@ def generate_candidates(
     data: Dataset, *, facilities: tuple[str, ...] | None = None, skus: tuple[str, ...] | None = None,
     policy: ForecastPolicy = ForecastPolicy(), stresses: tuple[NetworkCase, ...] = (NetworkCase(id="stress"),),
     supplied_forecasts: Mapping[tuple[str, str], DailyForecast | InsufficientEvidence] | None = None,
-    limits: ScreeningLimits = ScreeningLimits(), _deadline: float | None = None,
+    limits: ScreeningLimits = ScreeningLimits(), _deadline: float | None = None, _offline_origin: bool = False,
 ) -> Screening:
     """Raise ValueError on invalid input or exceeded caps; never return a partial screen."""
     limits = ScreeningLimits.model_validate(limits.model_dump())
     policy = ForecastPolicy.model_validate(policy.model_dump())
     s = data.snapshot
-    require(s.split == "development", "development split required")
+    require(_offline_origin or s.split == "development", "development split required")
     _cap("facilities", len(s.facilities), 12)
     _cap("skus", len(s.skus), 20)
     _cap("cases", 1 + len(stresses), limits.cases)
     # Records are mutable. Check field-level invariants again before cross-record validation.
     data = Dataset.model_validate(data.model_dump())
-    validate(data)
+    validate(data, offline_origin=_offline_origin)
     s = data.snapshot
     sites = _scope(facilities, {f.id for f in s.facilities}, limits.facilities, "facilities")
     products = _scope(skus, {k.id for k in s.skus}, limits.skus, "skus")

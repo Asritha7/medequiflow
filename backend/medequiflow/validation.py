@@ -41,7 +41,7 @@ def batch_eligible(batch: Batch, arrival: date, min_shelf_days: int) -> bool:
     return batch.status == "released" and (batch.expiry - arrival).days >= min_shelf_days
 
 
-def validate(data: Dataset) -> None:
+def validate(data: Dataset, *, offline_origin: bool = False) -> None:
     s = data.snapshot
     day = s.reference_date
     require(data.snapshot_hash == digest(s), "snapshot hash mismatch")
@@ -68,7 +68,10 @@ def validate(data: Dataset) -> None:
     require(len(history) == 90 * len(pairs), "incomplete daily history")
     for f, sku, observed in history:
         require((f, sku) in pairs and 1 <= (day - observed).days <= 90, "invalid history key")
-    require(unique(s.demand, "facility", "sku").keys() == pairs, "incomplete base demand")
+    if offline_origin:
+        require(not s.demand and not data.scenarios, "offline origin contains realized inputs")
+    else:
+        require(unique(s.demand, "facility", "sku").keys() == pairs, "incomplete base demand")
     routes = unique(s.routes, "source", "destination")
     for src, dst in routes:
         require(src in facilities and dst in facilities and src != dst, "invalid route")
@@ -77,6 +80,8 @@ def validate(data: Dataset) -> None:
         require((r.facility, r.sku) in pairs and r.batch in batches
                 and batches[r.batch].sku == r.sku, "invalid receipt reference")
         require(r.arrival >= day, "receipt predates snapshot")
+    if offline_origin:
+        return
     require(unique(data.scenarios, "id").keys() == set(KINDS), "incomplete scenario set")
     for scenario in data.scenarios:
         require(scenario.focus_sku in skus, "unknown scenario SKU")

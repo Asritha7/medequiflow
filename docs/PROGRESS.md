@@ -708,3 +708,225 @@ frontend/e2e/visual/darwin/{command-centre,shortage-radar,continuity-planner,sce
 ```
 
 The recovery correction touched three existing manifest entries: docs/PROGRESS.md, frontend/src/screens/ShortageRadar.tsx and frontend/e2e/workflows.spec.ts. Earlier CP 7.10 changes also touched AGENTS.md, frontend/src/screens/ImpactEvidence.tsx and the six impact-evidence PNG references. The combined Phase 7 manifest still totals 75 paths.
+
+## Phase 7 closed · Phase 8 CP 8.1 submitted for owner review
+
+Phase 7 merged through PR #6 at `f9e4c23` after final technical approval. The recorded evidence includes 399 distinct backend passes, 74 frontend passes, five integrated Chrome tests, 30 visual comparisons and both targeted recovery regressions. These results were reused for the closure record.
+
+CP 8.1 proposes separate historical, published development and held-out intervention tracks. The protocol reserves seeds 9000–9099, predeclares paired scenarios, strategy variants, leakage controls, independent replay, treatment of failures, uncertainty estimates, numerical targets and artifact contracts. It identifies the current development-only admission guards and the need for a separately approved offline binding before held-out execution.
+
+Changed files: AGENTS.md, docs/PROGRESS.md and docs/EVALUATION_SPEC.md. Documentation review only. No fixtures, experiments or new numerical outcomes were produced. The owner approval gate covers the base-only comparator, scenario weighting, fallback estimand, timing population and offline admission. Stop before CP 8.2.
+
+## CP 8.1 approved · CP 8.2 offline harness and input freeze
+
+The owner approved the base-only control, 100 independent seeds (9000–9099), eight equally weighted primary scenarios per seed, explicit empty-dispatch fallback, separate signature/development runtime targets and offline-only admission. Phase 7 remains closed at PR #6, `f9e4c23`.
+
+**Decision boundary.** Each frozen seed has an origin file with validated synthetic pre-origin history, physical opening stock, policy, routes and receipts, and a separate evaluator-only demand/overlay file. Both retain provenance through the manifest. The planner consumes only the former. An offline origin has empty realized-demand and overlay arrays. Full fixture validation precedes partitioning; offline validation checks the origin relationships and rejects embedded realizations. The existing HTTP catalogue, selectors and production adapter do not expose this mode. Held-out data retain their split identity.
+
+**Harness.** The seven configurations use the same origin and scenario policy. The published heuristics retain their ordering. Safety-constrained greedy uses conditional route envelopes, previous commitments, FEFO witnesses and joint donor and normalized-unmet checks. Both solver objective modes and the base-only control use the existing CP-SAT implementation. Independent verification checks native producer claims and separately assesses the common base/stress allocation. Base-only retains its original receipt. Its common assessment explicitly binds the stress arrival, which has the same route time under this policy.
+
+**Records and recovery.** A seed seal binds all seven decision records, separate original allocation receipts, producer-byte digests and both input partitions before realized replay. Per-strategy records include the producer disposition, native and common verdicts, reasons and semantic decision hash. Scenario records include the seed/strategy/case key, matched ledgers, donor-day increments, blocked lines, an explicit policy-arm reference and fallback reason. A rejected proposal remains rejected. A blocked candidate has null candidate evidence and can use a separately replayed baseline for the fallback. Missing accounting or stale admission leaves the policy arm unavailable. The held-out execution, resource observations and statistical aggregation belong to later gates.
+
+**Scope of changes.** New files: backend/medequiflow/evaluation.py, backend/medequiflow/evaluation_fixtures.py, backend/scripts/evaluate_phase8.py and backend/tests/test_evaluation.py. Modified for CP 8.2: backend/medequiflow/{optimization,validation,verification}.py, backend/tests/test_api.py, AGENTS.md and docs/PROGRESS.md. The approved docs/EVALUATION_SPEC.md is carried forward from CP 8.1.
+
+**Freeze configuration and artifacts.** The input-only CLI generated all seeds 9000–9099 with generator cp2.4-v1 and policy synthetic-v1. Each seed binds eight ordered primary overlay digests (1/8 each), with a seed weight of 1/100. The 12-facility, 20-SKU horizon is December 1–7, 2026. The required planning assumptions are base and 1.30 stress, except for the base-only control's native solve. The manifest records the solver seed 25, one worker, five-second planning and independent verification budgets, installed versions, caps, source hashes and two separately defined zero-weight diagnostics. The 5,600 primary row keys are prospective.
+
+From backend/, the executed command was `.venv/bin/python -m scripts.evaluate_phase8 freeze --protocol ../docs/EVALUATION_SPEC.md --out ../artifacts/phase8`. Publication used a new directory and atomic rename. Existing freeze directories are refused. The ignored local artifact root is `artifacts/phase8/`, with `freeze.json` and one `<seed>/{origin.json,realization.json}` pair per seed. Retain the manifest digest independently when admitting this freeze.
+
+| SHA-256 binding | Digest |
+| --- | --- |
+| Frozen manifest | `4accd8fc7a3673ef33d2268231297fdaa828d6d9493dda146ea57584e7be2b41` |
+| Approved protocol | `9392b7ac665fe311a600510c23290bedbb7539d007fa6057cc851bdfe97fcb13` |
+| Generator source | `022c409ae61dd2bd775a4cdb9c8e0bc6f8adeaa305b5d7c9889ee9c12d5ded75` |
+| Published development fixture | `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72` |
+| Backend lockfile | `2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09` |
+| Frontend lockfile | `1b0d2b076001b9f61d328ef0e1e8cc075abf5a749f41a9667709f02734efc17e` |
+
+**Verification.** Eight focused harness tests passed on development inputs. The ordinary-realization smoke test initially exposed the exploratory verifier's requirement for a nonempty disruption; the offline replay path now explicitly accepts a complete realized demand week without an extra perturbation. The public exploration guard remains in force. The full backend suite ran once from backend/ and passed **409/409 in 109.64 seconds**, including public rejection of a held-out forecast selector and a request attempting to enable offline admission. The frontend tree, published development fixture and both dependency locks matched Phase 7. No dependencies or costs were added.
+
+A separate readback verified the pinned manifest, exact file inventory (201 files), all 100 origin/realization pairs, all 800 scenario digests, the reconstructed original dataset and snapshot hashes, and every source binding. This audit inspected fixture integrity only. No held-out strategy was executed and no held-out outcome was produced or inspected. No known CP 8.2 technical blocker remains. Stop for CP 8.2 owner approval before CP 8.3.
+
+## CP 8.2 approved · CP 8.3 held-out execution
+
+The owner approved CP 8.2 following the 409 backend passes, eight focused development checks, all seven strategy configurations, public API isolation and the verified 100-seed freeze. CP 8.3 authorizes local execution only. The source-bound freeze CLI remains intact. The separate execution wrapper is backend/scripts/run_phase8.py; the independent readback and development control driver is backend/scripts/verify_phase8_run.py.
+
+Preflight authenticated freeze.json against the retained CP 8.2 SHA-256, matched the pinned protocol, code, backend lock and installed package versions, verified all 200 partition files and 800 scenario digests, and reconstructed all original snapshot and dataset digests. A separate read-only input audit preceded the runner's own checks. All 100 seeds and seven strategy IDs matched the frozen roster.
+
+Each origin-only worker uses the frozen decision function in a fresh process. The coordinator retains original producer bytes and allocation receipts, saves the rolling-mean and last-observation forecasts, and seals all seven decisions for the seed before workers open its realized cases. Workers call the frozen independent replay once per scheduled key and store both arms, including daily batch conservation and transit. SHA-addressed compressed objects preserve exact arm bytes while sharing identical records. The registered combined and stale-input diagnostics have zero primary weight. A directory lock, write-once per-decision/per-case checkpoints, result checksums and matching runtime/source bindings support resumption.
+
+Execution command from backend/ on the observed Apple M4 host:
+```sh
+EVAL_CPU_MODEL='Apple M4' EVAL_RAM_BYTES=17179869184 PYTHONHASHSEED=0 .venv/bin/python -m scripts.run_phase8
+.venv/bin/python -m scripts.verify_phase8_run
+```
+
+**Coverage and disposition.** Execution ran from 07:47:22 to 08:07:25 UTC on 2026-12-04 (1,203.650 s, including the ten demo processes; input preflight and final readback excluded). The complete population contains 100 seed seals, 700 decisions, 5,600 primary and 1,400 zero-weight diagnostic records. All 300 solver observations reported OPTIMAL. Common required assessments returned 592 modeled passes, 100 assessed empty decisions and eight rejections (four nearest-first and four largest-surplus-first). No timeout, unassessed solver or missing primary policy arm was observed.
+
+Of the primary records, 4,944 completed with a modeled risk flag, 592 had a blocked candidate and 64 had an unavailable candidate following a required rejection. The latter two groups retained their explicitly labeled empty-dispatch policy outcome (656 primary fallbacks). Diagnostics returned 692 risk flags, eight fallbacks and 700 expected stale-input rejections with unavailable arms. A risk flag can reflect residual unmet demand, expiry or donor reserve effects. It does not by itself establish transfer-induced harm. All results concern synthetic scenarios with simulated review pending and no real dispatch authority.
+
+**Resource observations.** Five fresh full-optimizer processes on the signature demo recorded median planning time 0.025694 s (range 0.025122–0.057166) and peak RSS 144.06–144.25 MiB. Five on development recorded median 0.233198 s (0.232137–0.235153) and 167.06–167.25 MiB. Per-attempt raw measurements remain in execution/demos. Held-out decision records retain screening, planning, required verification, model-build/stage times where applicable and process peak RSS. Replay records retain call elapsed time and the process RSS high-water mark. Independent replay process time covers the ten-case batch for one strategy/seed. These local observations include wrapper overhead where indicated. No effectiveness estimate, target verdict or statistical interval was calculated.
+
+**Readback.** The separate audit revalidated the source and fixture bindings, unique keys, actual day-zero quantities in the transit ledgers against the original receipts, exact matched baseline arm digests across strategies and daily network batch conservation. Six deterministic invalid synthetic development controls were rejected. A valid split passed modeled checks and an empty control returned assessed no transfer. The first audit completed the coverage/index checks but stopped while publishing the final manifest because of a missing pathlib import. The corrected readback reused the stored decisions, replays, controls and timing samples.
+
+**Local artifact bindings.** The root `artifacts/phase8/run.json` lists 13,625 execution files with SHA-256 digests. An independent readback of all listed file bytes matched after publication. Ledger and producer objects are addressable under `artifacts/phase8/execution/objects/`. The following hashes identify the exact local results submitted for owner review.
+
+| Artifact relative to artifacts/phase8/ | SHA-256 |
+| --- | --- |
+| run.json | `5bcf3141851e03b791a913dd5ed23520d93405a73729c8275cdaf82357f976cc` |
+| execution/seeds.jsonl | `ee8c5755efc61843769baae4e3217ccf7807cc4e9341badf24cb1491aab8f27d` |
+| execution/decisions.jsonl | `1489bd5778498a18b89a98538dae7da8449571b9e4042e1e7dbc83e213002fd7` |
+| execution/scenarios.jsonl | `c7611b99eb36cea47480243a224986635dd2d5e126b0e877280a25726cf56173` |
+| execution/coverage.json | `0070dae6b4c9538eb29f860a890e24c2070a50075d45a6e8df0522b1581ba705` |
+
+This checkpoint added the two execution/readback scripts and updated this log. Results remain local and Git-ignored. No additional expenditure, public API or frontend changes. CP 8.3 has no known execution blocker. Stop for owner review before CP 8.4.
+
+## CP 8.3 approved · CP 8.4 frozen held-out statistical analysis
+
+The owner approved execution on 100 synthetic seeds with 700 sealed decisions, 5,600 primary outcomes and 1,400 zero-weight diagnostic records. CP 8.4 authenticated the retained run and freeze digests, all 13,625 listed execution files, both input partitions per seed, and the complete decision, seal and case grids. The analysis read the stored independent ledgers. It used the explicit policy arm for all 800 scheduled cases per strategy, including 656 empty-dispatch fallbacks (11.71% overall). There were eight rejected decisions out of 700, 592 physically blocked primary cases, zero solver failures and zero missing primary policy pairs. Candidate metrics remain unavailable for fallback rows.
+
+Equal weights were 1/8 per registered case and 1/100 per seed. Every full-minus-comparator contrast used identical keys and the same 10,000 paired whole-seed bootstrap draws (NumPy PCG64, seed 801, linear 95% percentile intervals). Relative reductions are ratios of aggregate sums. Individual zero-baseline rows remain paired. A zero aggregate denominator leaves the relative change undefined, with absolute change and undefined bootstrap counts retained.
+
+| Full policy versus no transfer | Comparator → full, mean per case | Relative reduction (95% interval) | Target |
+| --- | ---: | ---: | --- |
+| Network unmet tablets | 98.80375 → 52.33 | 47.04% (46.02–48.02%) | ≥30% met, including lower bound |
+| Facility/SKU stockout days | 9.945 → 4.64125 | 53.33% (51.49–55.09%) | ≥30% met, including lower bound |
+| Expired tablets | 120 → 120 | 0% (0–0%) | ≥20% not met |
+
+The corresponding no-transfer population totals were 79,043 unmet tablets, 7,956 stockout days and 96,000 expired tablets. Full reduced network unmet demand in 699 of 800 comparisons and tied in 101. Worst facility/SKU service averaged 61.65% under full and 29.78% under no transfer. Full averaged 76.825 dispatched tablets, 3.4825 positive lines and 175 minor cost units per case. Relative movement and cost changes against zero dispatch are undefined.
+
+| Secondary comparator | Mean network unmet tablets under comparator | Full minus comparator, tablets per case (95% interval) | Full wins / ties / losses |
+| --- | ---: | ---: | ---: |
+| Nearest-first | 54.5025 | −2.1725 (−4.53 to −0.45) | 28 / 772 / 0 |
+| Largest-surplus-first | 54.5025 | −2.1725 (−4.53 to −0.45) | 28 / 772 / 0 |
+| Safety-constrained greedy | 52.33 | 0 (0 to 0) | 0 / 800 / 0 |
+| Base-only optimization | 71.84375 | −19.51375 (−20.70 to −18.33) | 688 / 106 / 6 |
+| Primary-only optimization | 48.675 | +3.655 (+2.70 to +4.66) | 113 / 294 / 393 |
+
+Full and base-only used the same objective sequence. Stress-aware planning lowered average network unmet but increased donor-induced unmet by 3.385 tablets per case. Primary-only used both planning cases. Full's additional objectives increased average network unmet versus primary-only while reducing incremental donor unmet from 10.5375 to 7.4875 tablets and incremental donor reserve shortfall from 12.78625 to 6.74 unit-days per case. Each heuristic rejection rate was 4/100 for nearest and largest. The other five configurations had zero required rejections.
+
+Of 800 full-policy cases, 500 benefited the screened recipients without donor harm, 200 benefited them with donor harm, and 100 blocked cases reverted to empty dispatch. Among the 700 actual dispatches, 28.57% induced a donor shortage or reserve deficiency. These realized risks are distinct from required planning checks. The integrity target was met on the frozen controls and accepted required cases: 0/6 known invalid controls accepted, both valid controls correctly classified, no required safety or ledger conservation violation among accepted plans. Both five-attempt Apple M4 local timing targets were met: signature median 25.69 ms (25.12–57.17), development median 233.20 ms (232.14–235.15), each below three seconds. Held-out timing and resource distributions are separate.
+
+Frozen daily forecast observations cover 24,000 synthetic series-origins and 168,000 common target days for each method. Their SKU/horizon accuracy summaries are separate from intervention contrasts. Historical monthly accuracy remains the published CP 3.5 evidence with its original coverage and censoring limitations. Intervals describe this generator and balanced scenario design only. Secondary contrasts are descriptive. Simulated human review remains pending. No real dispatch authority or real-world effectiveness claim follows.
+
+CP 8.4 changed backend/scripts/analyze_phase8.py, backend/tests/test_phase8_analysis.py and docs/PROGRESS.md. Reproduce locally from backend/ with `.venv/bin/python -m scripts.analyze_phase8 --manifest ../artifacts/phase8/run.json`. The Git-ignored output is artifacts/phase8/analysis/statistics.json. It includes scenario-specific contrasts, conditional denominators, signed seed differences, SKU totals, donor attribution, utilization, forecast scores, resource observations, acceptance checks and reproducibility bindings. No additional expenditure. Stop for CP 8.4 owner approval.
+
+Verification: four focused analytical regressions passed. A separate readback matched all 1,200 seed-level network unmet and expiry contrasts to the execution records' own replay deltas, confirmed the three target denominators and reconciled every contrast's wins, ties, losses and unknowns. Final statistics SHA-256: `ec6718a513dd1526c132ce6681d60f019daa493974c38150472f67574edba66a`. No known technical blocker remains for this checkpoint.
+
+## CP 8.4 technically approved · CP 8.5 scientific evidence
+
+The owner approved the complete frozen analysis, paired seed-level inference, four analytical regression tests and 1,200 independently matched seed contrasts. The shortage targets passed. The expiry target missed. Approval covers the scientific analysis and preserves all three outcomes.
+
+CP 8.5 added `backend/scripts/report_phase8.py` and updated this log. The generator authenticates the approved statistics SHA-256 `ec6718a513dd1526c132ce6681d60f019daa493974c38150472f67574edba66a` and the linked run and freeze manifests. For the protocol-selected example it reads the bound decision, scenario and two matched ledger objects. All strategy comparisons, intervals, tables and chart statistics come from the approved analysis.
+
+Run `backend/.venv/bin/python backend/scripts/report_phase8.py` from the repository root. The ignored local directory `artifacts/phase8/evidence/` contains REPORT.md, twelve CSV tables (including the paired contrasts, seed differences, disposition rates, resource measurements and daily trace), six accessible SVG charts and manifest.json. The output manifest SHA-256 is `746a574b838a32c3b59b08742859d25d4bde1347c6a31a3806af8899da13bc9a`. A second rendering reproduced every byte. Separate readback matched all 19 deliverable digests and report links, 918 overall/scenario contrast rows across 17 endpoints and six comparisons, 91,800 individual seed differences, and 133 chart labels and their plotted positions, including confidence limits.
+
+Full reduced network unmet by 47.04% (95% interval 46.02–48.02%) and stockout days by 53.33% (51.49–55.09%) against no transfer. Expiry reduction was 0% (0–0%). Full averaged 52.33 network unmet tablets versus 48.675 for primary-only, with lower induced donor unmet (7.4875 versus 10.5375). Full produced 500 recipient-benefit cases without donor harm, 200 with donor harm and 100 empty-dispatch fallbacks. In the prescribed seed 9000 ordinary-shortage trace, F03 sent 48 S01 tablets to F01. Weekly recipient unmet fell from 48 to zero and the donor had zero unmet and reserve shortfall in both arms. This one trace illustrates the ledger, while the full population quantifies harm.
+
+The report separates authored demonstration, preliminary development, historical monthly forecast accuracy, synthetic daily forecast accuracy, held-out policy outcomes and local timing. Results describe the frozen generator and balanced scenarios. Clinical effectiveness and external timing generalizability remain unverified. All evidence is local with zero additional expenditure, simulated human review pending and no real dispatch authority. No known CP 8.5 technical blocker remains. Stop for CP 8.5 owner approval.
+
+## CP 8.5 approved · CP 8.6 final technical review
+
+The owner approved CP 8.5 based on deterministic reproduction of 19 deliverables, six charts, twelve CSV tables, 918 contrasts, 91,800 seed differences and 133 independently checked plotted values and positions. The CP 8.6 review used the merged Phase 7 commit `f9e4c2314cd581df676a9ac11ca7bf1d1a1e939d`. This review changed only docs/PROGRESS.md. The following findings await owner disposition.
+
+### Confirmed findings
+
+| Severity | Evidence and impact | Required correction or disposition |
+| --- | --- | --- |
+| Medium · integrity target | backend/scripts/analyze_phase8.py assigns `required_violations_among_accepted=0` literally. The target decision uses development-control statuses and incomplete-reason counts. The report also embeds the zero-violation conclusion. For this frozen run a separate readback found that all 692 distinct decisions with candidate-arm execution had passing common verdicts and passing or inapplicable native verdicts. The prior independent conservation audit passed. The published verdict agrees with the records, but its calculation cannot itself detect an inconsistent accepted-plan record. | Derive the violation numerator, assessed denominator and completeness from the immutable accepted records, bind the conservation result, and drive the report from that check. Test a failing and an incomplete case with artificial records. |
+| Medium · incomplete attribution tables | The protocol requires unresolved facility/SKU counts, worst-service ties and affected identities, and exact-SKU recipient benefit. contrasts.csv retains the worst-service fraction and aggregate recipient unmet. sku_totals.csv pools the entire network. Its columns do not identify the recipient population or the tied facility/SKUs. For seed 9000 ordinary shortage, the matched ledger has four unresolved pairs under no transfer and one under full, whose worst pair is F12/S19 at 56/57. This information is recoverable from the ledgers but absent from the general evidence tables. | Produce a versioned supplement from the stored weekly ledgers and origin-screen recipient lists, preserving exact service numerators/denominators and all ties. Reconcile to existing estimates. |
+| Medium · provenance qualification | EVALUATION_SPEC.md calls for freezing metric code before opening the split. The pre-execution manifest binds the protocol, verifier, replay and harness. It does not bind the later analysis code that computes normalized service, endpoint aggregation, intervals and target decisions. That code has a verified CP 8.4 digest. This is a limit on what can be attested prospectively. No evidence of outcome-driven tuning or planning leakage was found. | Document and obtain owner disposition of the narrower pre-execution code freeze. Preserve both dated bindings and all original results. A later checksum cannot establish a prior freeze. |
+| Low · crash recovery | In run_phase8.py the child saves a decision before its parent saves plan-time. The resume branch tests only the decision's existence, while verify_phase8_run.py unconditionally reads plan-time. Interruption between these writes would strand an otherwise valid decision. All timing files exist in this run. | For future execution, atomically checkpoint the pair or explicitly retain the completed decision with an unavailable timing and interrupted-attempt record. Never invent an elapsed time. |
+| Low · checkpoint instructions | AGENTS.md still directs contributors to stop at CP 8.2. Later approvals are recorded in this log. | Synchronize the standing instructions with the owner's eventual Phase 8 disposition. |
+
+No critical or high-severity defect was identified. The first two findings prevent an unqualified technical closure; the provenance qualification requires an owner decision. Remediation can use the existing frozen artifacts. No fixes, fixture changes or held-out reruns were made.
+
+### Verification and scientific interpretation
+
+All 19 pre-execution source bindings, 200 frozen input partition files and 13,625 execution-file SHA-256 digests matched. The execution, audit, analysis and report scripts matched their respective post-freeze bindings. The registration is seeds 9000–9099, seven strategies and eight equally weighted cases, with two zero-weight diagnostics. Admission checks both partitions for integrity; decision workers load only origin data with empty demand and scenario arrays. The coordinator seals seven receipts before any realized replay for that seed. No path from public API inputs to offline admission was found. The API catalogue still admits only signature and development. Physical stock, routes and policy are shared; base-only deliberately omits stress in its native solve and receives the common required assessment.
+
+A fresh read-only index check matched 700 decisions, 5,600 unique primary records and 1,400 diagnostics to seed seals and receipts. All strategies shared the same baseline object for each seed/case. The 592 blocked and 64 rejection-related fallback records retain null candidate evidence and a scored empty-dispatch policy arm. All primary policy outcomes are available. The existing independent raw-conservation, shipment and diagnostic checks stand.
+
+From stored full-policy and baseline arms, an independent calculation summed the eight cases within each seed and resampled 100 whole seeds with replacement 10,000 times using PCG64 seed 801. The resulting no-transfer reductions and paired 95% percentile intervals were 47.04% (46.02–48.02%) for network unmet tablets, 53.33% (51.49–55.09%) for stockout days, and 0% (0–0%) for expiry. Both shortage targets passed. The 20% expiry target missed. Comparator-zero relative effects remain undefined, with absolute effects retained. The report reproduction command completed against the retained bundle and reproduced its bytes, including the seed 9000 F03→F01 S01 trace. The evidence manifest SHA-256 remains `746a574b838a32c3b59b08742859d25d4bde1347c6a31a3806af8899da13bc9a`.
+
+Full left more network unmet than primary-only (52.33 versus 48.675 tablets/case) and induced less donor unmet (7.4875 versus 10.5375). Its 800 cases include 500 with recipient benefit without donor harm, 200 with benefit and harm, and 100 fallbacks. These results describe seven-day synthetic interventions under one generator. The local demo latencies and monthly historical forecast aggregates address different questions. All healthcare restrictions remain in force, including pending simulated human review and no real dispatch authority. Zero additional expenditure.
+
+The full backend suite ran once: 410 passed and three CP 6.6 loopback cases failed at localhost socket bind with sandbox EPERM in 102.50 s. Only those three were retried with local socket permission; all passed in 5.47 s. All 413 distinct cases passed across the two invocations. The frontend, published development fixture, dependency locks, public API implementation and Git exclusions matched Phase 7. Only the standing instructions, backend evaluation-related files and two documents appear in the proposed diff. No credential-pattern match or temporary file was found in that manifest. Raw inputs, Phase 8 generated partitions, execution objects, logs, caches, environment files and private-key extensions are excluded at their registered paths. Generic scratch files outside ignored locations are not universally excluded; none appeared in the manifest.
+
+### Exact intended Phase 8 Git manifest at review (16 paths)
+
+```text
+AGENTS.md
+backend/medequiflow/evaluation.py
+backend/medequiflow/evaluation_fixtures.py
+backend/medequiflow/optimization.py
+backend/medequiflow/validation.py
+backend/medequiflow/verification.py
+backend/scripts/analyze_phase8.py
+backend/scripts/evaluate_phase8.py
+backend/scripts/report_phase8.py
+backend/scripts/run_phase8.py
+backend/scripts/verify_phase8_run.py
+backend/tests/test_api.py
+backend/tests/test_evaluation.py
+backend/tests/test_phase8_analysis.py
+docs/EVALUATION_SPEC.md
+docs/PROGRESS.md
+```
+
+Publication candidates are the synthetic scientific report, six SVGs, twelve CSV tables and digest manifest in artifacts/phase8/evidence/, subject to the findings above. Under the approved local-artifact layout these derived files are ignored. The source manifest includes the evidence generator and durable documentation. Frozen partitions, run objects, timings and local statistical intermediates remain excluded. The report command requires retained artifacts as inputs. No staging, commit, push, deployment or Phase 9 work occurred. Stop at the CP 8.6 final owner approval gate.
+
+### CP 8.6 closure corrections · final owner approval pending
+
+The owner acknowledged the provenance qualification. The CP 8.2 freeze bound the approved metric definitions and replay implementation before execution. CP 8.4 bound the implementation of statistical aggregation afterward. The scientific report and evaluation specification now disclose that sequence. docs/EVALUATION_SPEC_CP8_1.md preserves the exact approved protocol bytes (SHA-256 `9392b7ac665fe311a600510c23290bedbb7539d007fa6057cc851bdfe97fcb13`). The input preflight checks this archival copy against the original manifest entry. AGENTS.md now records approvals through CP 8.5 and the pending final CP 8.6 gate.
+
+**Integrity verdict.** The corrected analysis and report join frozen scenario dispositions and receipt hashes to common and native decision assessments, check stored batch conservation balances, and count distinct executed decisions. Outcomes from the six invalid and two valid development controls are read separately. Contradictory records yield a failed verdict and incomplete assessments cannot produce a pass. Readback found zero violations among 692 executed decisions, zero failed baseline balances, zero incomplete records, zero invalid controls accepted and zero valid controls wrongly rejected. Realized donor harm is retained independently. The approved CP 8.4 statistical artifact remains immutable; the revised report derives its integrity result anew. A subsequent explicit analysis invocation writes a separate statistics-v2.json.
+
+**Scientific supplement.** The three new tables contain 11,200 baseline/policy counts of unresolved facility/SKUs and eligible service denominators, 46,823 worst-service identities with exact served/demand counts including every tie, and 112,000 recipient-benefit rows covering every strategy, seed, scenario and SKU. Benefit is baseline minus policy unmet tablets over the common origin-screen recipient population; a zero recipient count is explicit. Both arms remain present on fallbacks. Independent readback summed daily pair ledgers, recomputed the positive-demand minima using exact fractions, matched every tied identity, and reconciled each signed SKU change and denominator across all 170,023 supplement rows. All 656 primary fallbacks remained in scope.
+
+**Checkpoint recovery.** A previously published, checksum-verified decision with missing parent timing receives an atomic interrupted-attempt record with null elapsed and finish times. Repeated recovery reuses the original bytes; downstream resource summaries count unavailable observations separately. Seven focused regression cases passed, including contradictory native and common verdicts, mismatched producer status and receipts, missing checks, failed conservation, exact service ties and idempotent interrupted-timing recovery. Recovery tests used temporary synthetic records and prohibited solver invocation.
+
+**Reproduction and numerical checks.** Two runs of `backend/.venv/bin/python backend/scripts/report_phase8.py` produced byte-identical bundles under artifacts/phase8/evidence-v2/. The revised manifest binds 23 deliverables: report, 15 CSVs, six SVGs and integrity.json. All original twelve CSV tables and six figures still match their CP 8.5 bytes, covering 918 contrasts, 91,800 seed differences and 133 plotted values/positions. Each report invocation verified all 200 input partitions and 13,625 execution files against the retained digests. The original execution, statistical and evidence manifests retain their prior hashes. No held-out solver or replay ran.
+
+| Revised artifact | SHA-256 |
+| --- | --- |
+| evidence-v2/manifest.json | `3c636c7796c03f6c392dc258e1d2d4dca0b1bd52dcd482830a237c1b9c4946e2` |
+| evidence-v2/integrity.json | `ed43f8a4e1f3463056d9902bb6e4866520a3b3b9b9c56c8beab209bd2201a15e` |
+| evidence-v2/unresolved_pairs.csv | `13ebbaacc080ec8c74d2e0b4dcb8184338950ec2a8a13cb06a0a8d3173d07803` |
+| evidence-v2/worst_service_ties.csv | `ebadddb8b1e884d65e789d139bb08e9461618826981351fd6247b5dbed899a86` |
+| evidence-v2/recipient_benefit_by_sku.csv | `5e1f63b4db2e712d47c27e45f9ed478d4df614a7446e4e4cdf2a842878ef981d` |
+
+Full reduced network unmet by 47.04% and stockout days by 53.33% versus no transfer. Expiry improvement was zero and the 20% target missed. Full had higher network unmet (52.33 versus 48.675 tablets per case) and lower induced donor unmet (7.4875 versus 10.5375) than primary-only. Of 800 full cases, 500 benefited recipients without donor harm, 200 benefited them with donor harm and 100 fell back. These are synthetic seven-day outcomes with pending simulated human review and no real dispatch authority. Additional expenditure was zero.
+
+**Exact intended Phase 8 commit manifest (19 paths).** The working tree was compared with the Phase 7 merge at f9e4c23. The frontend, published development fixture, both dependency lockfiles and Git exclusions match that baseline. Frozen inputs, bulky execution artifacts and both derived bundles remain Git-ignored. The revised scientific report, tables, charts and evidence manifest are the publication candidates. No Git mutation or deployment occurred.
+
+```text
+AGENTS.md
+backend/medequiflow/evaluation.py
+backend/medequiflow/evaluation_fixtures.py
+backend/medequiflow/optimization.py
+backend/medequiflow/validation.py
+backend/medequiflow/verification.py
+backend/scripts/analyze_phase8.py
+backend/scripts/evaluate_phase8.py
+backend/scripts/phase8_attribution.py
+backend/scripts/report_phase8.py
+backend/scripts/run_phase8.py
+backend/scripts/verify_phase8_run.py
+backend/tests/test_api.py
+backend/tests/test_evaluation.py
+backend/tests/test_phase8_analysis.py
+backend/tests/test_phase8_closure.py
+docs/EVALUATION_SPEC.md
+docs/EVALUATION_SPEC_CP8_1.md
+docs/PROGRESS.md
+```
+
+**Final regression.** The complete backend suite passed 420/420 in 110.80 seconds in one invocation with authorized localhost socket access. All three loopback tests passed in that run. The exact 19-file manifest matched Git's modified and non-ignored untracked paths; the whitespace check passed. All five confirmed findings have been addressed. No known CP 8.6 technical blocker remains. Phase 8 awaits final owner approval.
+
+### Final owner technical approval · CP 8.6 and Phase 8
+
+The owner granted final technical approval after all five review findings were addressed. The closure evidence includes 420 passing backend tests in one run, zero required violations among 692 executed decisions, independent verification of 170,023 supplemental rows, two byte-identical revised evidence bundles and preserved frozen experiment records. Metric definitions and replay code were frozen before execution. The statistical aggregation implementation was bound afterward.
+
+The two modeled shortage targets passed and the expiry target missed. Recipient benefit coincided with donor harm in 200 of 800 full-policy cases. Real-world healthcare effectiveness remains unestablished. Human review remains simulated and pending, with no real dispatch authority and zero additional expenditure.
+
+Phase 8 is technically complete. The approved 19-path manifest above is the scope of the pending Git closure from feat/evaluation-benchmarking to main. Git merge is pending. Phase 9 requires separate authorization.
