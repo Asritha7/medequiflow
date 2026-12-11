@@ -930,3 +930,186 @@ The owner granted final technical approval after all five review findings were a
 The two modeled shortage targets passed and the expiry target missed. Recipient benefit coincided with donor harm in 200 of 800 full-policy cases. Real-world healthcare effectiveness remains unestablished. Human review remains simulated and pending, with no real dispatch authority and zero additional expenditure.
 
 Phase 8 is technically complete. The approved 19-path manifest above is the scope of the pending Git closure from feat/evaluation-benchmarking to main. Git merge is pending. Phase 9 requires separate authorization.
+
+## Phase 8 merged · CP 9.1 deployment specification awaiting owner approval
+
+Phase 8 closed through PR #7 at `b74e7ea`. The recorded baseline is 420 backend passes and 74 frontend passes. Phase 7 also completed integrated browser verification and 30 Darwin visual comparisons. These are historical results.
+
+CP 9.1 adds [the deployment and release specification](DEPLOYMENT_SPEC.md) and updates AGENTS.md and this log. The proposal uses one same-origin, transport-aware container, first on loopback. Owner host selection depends on concurrent whole-container measurements, ingress and cold-start behavior, compatible visual verification and confirmed zero marginal cost. The CP 6.5 mixed workload recorded separate parent/worker peaks of 362.17/228.11 MiB. Hosted capacity remains unmeasured.
+
+Review covered the six requested project documents, Git merge metadata, locks/manifests, API startup/admission and child lifecycle, Vite proxy/build and Playwright configuration. This checkpoint changes documentation only. No new test or deployment result is claimed. CP 9.1 awaits owner approval. CP 9.2 containerization requires separate authorization.
+
+## CP 9.1 approved · CP 9.2 blocked at Docker preflight
+
+The owner approved the single-container architecture, 20% memory headroom and preservation of all 30 macOS visual baselines. Authorization extends through CP 9.2 only.
+
+Docker Desktop is installed at `/Applications/Docker.app`. The Docker 29.9.2 CLI (darwin/arm64) selected `desktop-linux`. Two `docker version` checks, including one outside the sandbox, returned client details only and exited 1 because `~/.docker/run/docker.sock` was missing. Resume when `docker desktop start` has completed and `docker --context desktop-linux version` reports a Server section.
+
+The requested stop condition applied before packaging. Only AGENTS.md and this entry changed at CP 9.2. Base-image compatibility, build, image size, startup, shutdown and loopback workflow verification remain pending. CP 9.2 is incomplete and CP 9.3 remains gated.
+
+## CP 9.2 · container built and verified · owner approval pending
+
+Docker Desktop 4.96.3, Engine 29.9.2 and Buildx 0.38.1 connected on desktop-linux. The build used the Phase 8 source baseline at `b74e7ea` plus the uncommitted packaging changes listed below. Before selection, registry manifests and lock entries were checked for native Linux ARM64. The Dockerfile pins image index digests for Debian Bookworm slim CPython 3.12.16, Node 22.20.0 and uv 0.13.10. The frontend builder selects npm 11.13.0, performs strict npm ci, typechecks the release sources and builds Vite assets. The Python builder installed 22 locked runtime packages using binary wheels. Native solver imports and execution succeeded on this platform.
+
+The build context transferred 3.88 MB. Docker reported 491,817,690 bytes for the finished image (469.03 MiB rounded). Local tag `medequiflow:cp9.2` resolved to index digest `sha256:fd4efed39c343aea69a42b7d1eb130b1f7006c2c407b43276796ae2e2d657b0c`, Linux ARM64 manifest `sha256:614a9c94b8629e1c7db715b6ad6c97dea4024783ae07059af870c9711cb28a2d`. Inspection of all nine image layers found the locked virtual environment plus 28 app, dist and data files under /app. The catalogue uses one approved development fixture for both profiles. The existing preliminary benchmark table is embedded in api_service.py. No additional benchmark data file is required.
+
+**Runtime.** A read-only container with UID/GID 10001, dropped capabilities, bounded tmpfs, 1 GiB, one CPU and 128 PIDs served on loopback port 5173. Uvicorn ran as PID 1 with the required adapter. The Docker health check passed. One restart took 1.658 s from invoking docker start through the first successful host HTTP health response, including polling. Tests observed a live optimize child, HTTP 503 busy with Retry-After on overlap, child exit after disconnect and successful readmission. SIGTERM during a live optimize drained the request, returned its plan and exited 0. Restart, a subsequent optimize and an idle stop passed. The test container was removed. The image remains local.
+
+**Integration.** The OpenAPI schema exposed eleven paths. Missing assets, private paths and unknown API routes returned 404, including a typed API error. The five-screen journeys exercised actual catalogue, inventory, facilities, medicines, benchmarks, development forecast, optimization, independent validation, simulation and reports from one origin. Both required verdicts passed modeled checks and both full exploratory suites contained six cases. Independent requests produced byte-identical Signature JSON with approved whole-envelope SHA-256 `630da3a939591fdee4b30c1684df1f1424f799e5506da84705eded0b624d85de` and canonical payload SHA-256 `69928c5df9cb0ba032a527337a5350ccebbfe32a94a443e0d977f1d358f3c316`. Signature summary was 1,433 bytes. Development full JSON returned HTTP 500 output_limit and a second verified summary matched the first 1,453 bytes.
+
+Installed Chrome 158.0.8127.108 passed four portable browser tests. Two journeys stopped at the existing exact-version visual guard. A temporary macOS ARM64 Chrome for Testing 158.0.8127.89 executable was selected through a temporary Playwright launchOptions override. The suite passed 6/6 in 1.1 minutes with snapshot updates disabled. All 30 visual comparisons passed on the matching browser, including the development Radar. The native zoom test separately launches the installed Chrome. Both-profile downloads, Light/Dim/Dark/System, deep links, keyboard recovery and cancellation passed. No baseline edits. The 420 backend and 74 frontend unit passes remain historical. No held-out evaluation ran.
+
+**Integrity and scope.** Backend lock SHA-256 `2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09`, frontend lock `1b0d2b076001b9f61d328ef0e1e8cc075abf5a749f41a9667709f02734efc17e` and fixture `0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72` remain at the approved revision. The in-container fixture matched. Changed files are Dockerfile, .dockerignore, backend/medequiflow/release.py, docs/DEPLOYMENT_SPEC.md (local commands), AGENTS.md and this log. Host selection, full capacity/headroom assessment and public-edge behavior remain open for CP 9.5 and subsequent gates. CP 9.2 awaits owner approval. CP 9.3 requires separate authorization.
+
+## CP 9.2 approved · CP 9.3 continuous integration awaiting owner approval
+
+The owner approved the ARM64 packaging and its integration evidence. CP 9.3 adds one read-only, SHA-pinned Actions workflow for PRs and main changes. One bounded Linux job performs locked regressions, build-input checks, native AMD64 packaging and serial same-origin browser journeys. There are no cross-run caches or artifact uploads. The repository visibility query returned PRIVATE. Included usage and an enforceable zero-overage stop still need owner confirmation before hosted execution. The job is gated by the nonsecret variable documented in the deployment specification. No remote configuration was changed.
+
+**Local verification, 2026-12-05.** The locked backend environment passed uv dependency validation and all 420 pytest cases in 113.13 seconds with loopback networking. An initial frontend install rejected the shell's npm 10.9.3 at the engine check. Using the recorded Node 22.20.0 and npm 11.13.0, a clean, strict, offline install from cache, npm dependency tree check, ESLint, 74 Vitest tests, strict TypeScript and Vite production build passed. Action references matched their upstream tags. actionlint 1.7.7 with ShellCheck passed on the final workflow. The BuildKit exclusion probe passed using empty stand-ins for credentials, research data, local environments and build outputs. Git tracked only the published development fixture under datasets/ and artifacts/. Fixture and lock digests matched the approved values.
+
+The release Dockerfile built linux/amd64 with locked native wheels on Docker Desktop ARM64 under emulation. Image index digest was `sha256:3f77c538ca45ef9dcd199ad303cb39b242357d3cca07098c7476db2a56edc59b`. At loopback port 5174 the constrained image reported healthy and UID 10001. All four missing/private URL probes returned 404. On macOS with Chrome for Testing 158.0.8127.89, all six existing browser cases passed in 1.6 minutes against this image, including both profiles, exact evidence hashes, the bounded Development export, zoom, and all 30 original zero-difference visual comparisons. Snapshot updates were disabled. The container exited 0 on stop with OOMKilled false and was removed. Runtime modules, fixture, dependency locks and visual PNGs remain unchanged in this checkpoint.
+
+The candidate was reviewed as an uncommitted working tree based on `b74e7ea`. The SHA-256 over the sorted file checksum manifest for the code, workflow, tests, baselines, locks and approved synthetic input is `7e4199f8cf1adfeb74cc67df3ef76c280d1f74d8d0a4c596d911b8f1fcdc1268`. Recompute from the root:
+
+```sh
+git ls-files --cached --others --exclude-standard -- Dockerfile .dockerignore frontend backend datasets/synthetic .github/workflows scripts | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+**Changed at CP 9.3.** .github/workflows/ci.yml, scripts/check-release-context.sh, frontend/playwright.config.ts, frontend/e2e/appearance.ts, frontend/e2e/workflows.spec.ts, AGENTS.md, docs/DEPLOYMENT_SPEC.md and this log. The local smoke used macOS Chrome and emulated AMD64. Actions event dispatch, clean hosted dependency installation, native Ubuntu AMD64 execution and Linux Chrome assertions await an authorized remote run. Local verification incurred zero additional expenditure. CP 9.3 stops at owner review. CP 9.4 remains gated.
+
+## CP 9.3 locally approved · CP 9.4 operational safeguards awaiting owner approval
+
+The owner approved the CP 9.3 local evidence. Remote Actions, native Ubuntu AMD64 and Linux Chrome remain pending. The private-repository CI gate remains disabled pending confirmed included capacity and an enforceable zero-overage restriction. No remote setting was changed.
+
+CP 9.4 adds same-origin response headers and cache policy, server-generated request correlation, bounded JSON operational records and worker lifecycle events around the existing start/reap path. Docker access logging stays off, forwarded headers are ignored, and the documented local and CI invocations use size-limited rotating logs. Eight static responses have independent admission and five-second handling limits. The existing API caps, DeliveryProtocol and 20-second processing and five-second write deadlines remain. The [local operations guide](DEPLOYMENT_SPEC.md#cp-94-local-operations) covers health, Docker/cgroup diagnostics, startup, graceful stop, failure recovery and rollback.
+
+**Focused checks.** Thirteen backend checks passed in 10.28 s. Three new regressions cover privacy and error correlation, static admission/recovery and cache headers, and per-request worker lifecycle identity. Ten existing checks exercised concurrency, transport drain, interruption, timeouts, size limits and worker cleanup. actionlint with ShellCheck passed. Both locks, the published fixture and the visual baselines matched the approved revision. The previous 420 backend and 74 frontend results remain historical.
+
+**Final local image.** Linux ARM64 index `sha256:004a97b6c03546b74b7352182d5e74a1fcfb72fa8faaf8c4839ec186759e969f`. Six macOS Chrome tests passed against the constrained container with snapshots read-only, including all 30 visual comparisons, both synthetic profiles, the approved Signature JSON digest and the 1,453-byte Development summary after the expected output limit. HTTP probes checked headers across HTML, versioned assets, bootstrap, API, errors and missing resources. Synthetic private markers supplied in headers, URL and body appeared in neither error bodies nor logs. Oversized input returned typed 413 and an incomplete request timed out with typed 504. Overlap produced 503 busy. Disconnect killed and reaped the child, and a new optimization succeeded. Every one of 22 observed worker starts matched a reap and a terminal request with the same ID. SIGTERM drained an active request and exited 0 without OOM, restart reached health in 1.595 s, and a new optimization and idle shutdown passed. Review of runtime configuration confirmed UID/GID 10001, read-only root, dropped capabilities, 1 GiB memory, one CPU, 128 PIDs and bounded Docker logs.
+
+**Rollback.** A loopback rehearsal restored the prior approved ARM64 image by its recorded ID on the candidate port after a clean stop. Both profiles completed optimization, independent verification, simulation and evidence checks on the restored image. The final CP 9.4 candidate was then independently verified as above. Temporary containers were removed. No public edge, hosted capacity or remote CI was tested. No additional expenditure.
+
+Changed at this checkpoint: Dockerfile, .github/workflows/ci.yml (log rotation), backend/medequiflow/api.py, backend/medequiflow/release.py, backend/tests/test_release_operations.py, AGENTS.md, docs/DEPLOYMENT_SPEC.md and this log. CP 9.4 awaits owner approval. CP 9.5 requires separate authorization.
+
+## CP 9.4 locally approved · CP 9.5 capacity assessment awaiting owner approval
+
+The owner approved the CP 9.4 local safeguards. The [CP 9.5 assessment](DEPLOYMENT_SPEC.md#cp-95-hosting-feasibility-assessment--2026-12-05) records measurements on the same release image and the official provider terms reviewed. At 1 GiB and one vCPU, all 20 cold/warm journeys completed. Whole-container peak reached 399,413,248 bytes (380.9 MiB), leaving 62.8% headroom. The 220 workload responses included ten expected Development full JSON size-limit errors. All 70 concurrent inventory reads and ten accompanying verified summaries succeeded. All 113 main-trial workers were reaped. No unexpected timeout, OOM or restart occurred. A separate eight-batch retention probe succeeded on all 64 responses. Long-running retention remains unverified.
+
+At 512 MiB and 0.1 CPU, one initial startup missed its readiness window. Two subsequent cold journeys produced eight HTTP 504s and eight client timeouts combined. Both experienced CPU throttling in over 99% of quota periods and recorded zero OOM events. One Development worker remained in flight at the pre-stop sample. The assessment retains the failed attempts, including the first attempt's missing resource snapshot.
+
+Retain the verified local release. Render's advertised CPU allocation failed the local analogue. A new Hugging Face Docker Space requires a paid-plan entitlement, and no existing qualifying public host was established. Public edge behavior and provider-specific cost controls remain unverified. No public service or account was provisioned. ZERO_COST_CI_CONFIRMED remains disabled.
+
+Project documents changed at CP 9.5 are AGENTS.md, docs/DEPLOYMENT_SPEC.md and this log. Ignored local measurement scripts, observations and checksums reside under artifacts/phase9/cp95/. The observation manifest SHA-256 is `7f7a7c4fb11685a1d1f073079723b68a4c4bdbb55b8907893a4bf45b98f81e73`. Source, fixture, limits and scientific results were preserved. Stop at CP 9.5 owner review. CP 9.6 requires separate authorization.
+
+## CP 9.5 approved · CP 9.6 local release awaiting owner approval
+
+The owner approved the measured 1 GiB / one vCPU local configuration. CP 9.6 promoted the CP 9.4 Linux ARM64 image by its original index digest, with local tag `medequiflow:cp9.6-local`. The [local release commands and immutable identities](DEPLOYMENT_SPEC.md#cp-96-authorized-local-release) cover build, start, health, graceful stop and rollback. No source commit identifies the entire working tree. The release is identified by its image and platform digests.
+
+**Actual checks.** A cached build from the pinned Dockerfile reproduced ARM64 platform manifest `sha256:04076a35acff1a12be57f49ff2106c5e79f2cf0a2d6848e9189097cd463f3eaa`, identical runtime configuration and identical root filesystem layers. The rebuild had a different attestation and index. The promoted index remained `sha256:004a97b6c03546b74b7352182d5e74a1fcfb72fa8faaf8c4839ec186759e969f`. Both dependency locks and the published development fixture matched the CP 9.2 SHA-256 values. The actual Docker context exclusion probe passed. The sole in-image dataset matched the host fixture hash. Missing Git, raw-data, fixture and generated-artifact HTTP paths returned 404. Earlier layer inventory was reused against the unchanged image.
+
+Docker reported healthy, UID/GID 10001, one published IPv4 loopback port, zero swap, the approved CPU/memory/PID restrictions, read-only root, dropped capabilities, bounded local logging and the transport-aware Uvicorn entry point. The root served compiled HTML. All eleven OpenAPI paths remained present. Both profiles optimized, passed independent required validation, simulated six exploratory cases and returned their verified summaries (1,433 and 1,453 bytes). The Signature full JSON digest matched the approved bytes. Development full JSON returned typed HTTP 500 output_limit. Rollback returned to the cp9.4 label on the same verified artifact and port. Graceful stop, restart and health passed. The cp9.6 local release was left running.
+
+Only scripts/local-release.sh, AGENTS.md, docs/DEPLOYMENT_SPEC.md and this log changed at CP 9.6. Public deployment and native hosted verification remain pending. The lower-resource failure and unconfirmed host eligibility stand. ZERO_COST_CI_CONFIRMED stays disabled. No new scientific or browser regression run was needed. Stop at CP 9.6 owner approval.
+
+## CP 9.6 approved · CP 9.7 integrated local release browser verification awaiting owner approval
+
+The owner approved CP 9.6, including manual acceptance. Docker inspection confirmed that the running container labeled cp9.6 owned 127.0.0.1:5173 and published container port 8000 only on IPv4 loopback. Its image ID matched medequiflow:cp9.6-local at `sha256:004a97b6c03546b74b7352182d5e74a1fcfb72fa8faaf8c4839ec186759e969f`. The release health check passed before and after testing.
+
+**Browser results, 2026-12-10.** The first launch found the previous temporary Chrome executable missing before any page loaded. Restoring the pinned macOS ARM64 Chrome for Testing 158.0.8127.89 in temporary storage allowed the unchanged Playwright suite to run with the explicit release origin and snapshot updates disabled. All six tests passed in 1.2 minutes. All 30 approved macOS pixel comparisons passed at zero difference, and the baseline files matched HEAD. Discovery failure, keyboard recovery, 404 selector refresh, cancellation/retry, System appearance changes, deep links and native 200% zoom passed.
+
+Each profile optimized once per acceptance journey. Validate, simulate and report POSTs carried the exact returned plan_ref including profile, revision cp6.2-v1 and decision digest. Signature reproduced decision digest `f3f6f960b4681e8485fa96f605e231e009740d994a5f0f97dc480179152f5823`; Development reproduced `027a6da05d7e70841ade0fb5607db0dfa5f5dab4c49dc26a66e65b2de8912f8a`. Signature canonical payload SHA-256 was `69928c5df9cb0ba032a527337a5350ccebbfe32a94a443e0d977f1d358f3c316` and its whole-download SHA-256 was `630da3a939591fdee4b30c1684df1f1424f799e5506da84705eded0b624d85de`. Summary sizes were 1,433 and 1,453 bytes respectively.
+
+A supplementary browser check covered all 60 combinations of two profiles, five populated screens, Light/Dim/Dark and 1440/320 CSS-pixel widths. It verified profile identity, theme, visible heading and horizontal fit. Both profiles loaded 12 compiled JS/CSS assets from the release origin. Development exercised all eleven API routes. A preliminary fallback probe left a single scenario selected, correctly receiving HTTP 200. Selecting full-suite explicitly reproduced the expected HTTP 500 output_limit and the retained text download matched the previously verified summary response byte-for-byte.
+
+No application defect was confirmed. Results apply to the local macOS Chrome/ARM64 release path. Public deployment, remote CI and native Linux browser acceptance remain pending. ZERO_COST_CI_CONFIRMED stays disabled. No backend regression rerun, release change or new project dependency. Only AGENTS.md and this log changed at CP 9.7. Stop at owner review. CP 9.8 requires separate authorization.
+
+## CP 9.7 approved · CP 9.8 final technical review awaiting owner disposition
+
+The owner approved the CP 9.7 browser evidence and completed manual acceptance. This review compared the working tree, including all eight untracked files, with merged Phase 8 revision b74e7ea. Only this progress record was edited during CP 9.8.
+
+| Severity | Finding and disposition |
+| --- | --- |
+| High · release recovery | A Linux ARM64 build with `--no-cache --pull=false` succeeded under the isolated tag `medequiflow:cp98-review-rebuild`. Its runnable manifest was `sha256:61f58543ee9a920c7da15ec56e361e65862ec9d48c66d114161c7df32a171cfe`. The approved runnable manifest is `sha256:04076a35acff1a12be57f49ff2106c5e79f2cf0a2d6848e9189097cd463f3eaa`. Layers 6–9 differed. All 14 compiled frontend files matched by path and SHA-256. Without the approved image in the local store, the launcher's digest check would reject this rebuild. CP 9.6 demonstrated cached reproduction. Retain the original image and keep the identity check. Unconditional source-to-release recovery needs an owner-authorized remedy and a clean recovery test. |
+| Medium · CI parity | The CI launch sets 1 GiB RAM but omits the local launcher's `--memory-swap 1g`. A swap-capable runner can therefore exercise a different memory envelope. Align and inspect both limits before using remote smoke results as evidence for the approved configuration. |
+| Low · documentation | The deployment specification opens with CP 9.1 approval pending, and AGENTS.md still describes CP 9.7 as awaiting approval. The later checkpoint records and the owner's CP 9.7 acceptance supersede these status lines. Reconcile them at owner disposition. |
+
+**Fresh local verification.** The full locked backend regression ran once (423 passed in 115.95 seconds). All 74 frontend tests, ESLint, strict TypeScript and the production build passed. The Docker context exclusion probe, launcher syntax, actionlint and Git whitespace check passed. The workflow pins all three actions to full SHAs, grants contents-read permission, disables checkout credential persistence, bounds runtime to 25 minutes and cancels superseded runs. A read-only GitHub check confirmed private visibility and a disabled ZERO_COST_CI_CONFIRMED gate.
+
+The original container remained healthy on IPv4 loopback. Live checks confirmed compiled HTML, request ID and nosniff headers, all eleven OpenAPI paths, the published fixture hash, UID/GID 10001, read-only root, dropped capabilities, no-new-privileges, 128 PIDs, one CPU and 1 GiB RAM with zero swap. Inspection and regressions covered the single-process DeliveryProtocol entry point, admission, deadlines, 4 MiB output cap, safe errors and bounded structured events. Docker's local log rotation bounds retention. The final build excludes build tools, offline evaluation inputs and generated evidence from the application payload. Git exclusions covered raw inputs, environment files, keys and generated artifacts. The 14 intended paths contained no recognized private-key, GitHub-token or AWS access-key patterns.
+
+**Evidence retained.** All 14 CP 9.5 observation files matched the approved manifest. Twenty cold/warm journeys at 1 GiB and one CPU reached 380.9 MiB whole-container peak, leaving 62.8% headroom against the 20% requirement. All 113 workers were reaped. The 512 MiB / 0.1 CPU trial had eight HTTP 504s and eight client timeouts. Prior graceful shutdown, restart and same-image rollback evidence applies to the original artifact. The approved CP 9.7 results cover six macOS Chrome tests, 30 unchanged pixel baselines, 60 profile/screen/theme/viewport combinations, error recovery and exact plan-reference continuity. Signature reproduced its canonical payload and download digests. Development retained its verified 1,453-byte summary after full-suite JSON exceeded the delivery limit. The browser suite was not repeated.
+
+Both locks, published development fixture and 30 baseline PNGs matched Phase 8. Read-only checks authenticated the freeze, run, original statistics and both evidence manifests against the Phase 8 record, then checked 200 frozen partition files, 13,625 execution files and 19 original plus 23 revised report deliverables. No experiment was regenerated. Modeled unmet tablets fell 47.04% and stockout days fell 53.33% against no transfer. Expiry improvement was zero against a 20% target. Reported donor-harm trade-offs stand. Clinical effectiveness, global optimality and real dispatch authority are outside these results.
+
+**Recommendation.** Retain the approved local artifact. Hold unconditional technical closure pending owner disposition of clean-build recovery and CI parity. Public hosting, enforceable hosting cost controls, hosted native AMD64/Linux Chrome, other browser engines and physical mobile devices remain unverified. No change to the implementation, remote CI configuration or approved service. Stop at the final owner gate.
+
+**Exact intended Phase 9 commit manifest** (paths relative to repository root; M = modified, A = new, all unstaged):
+
+```text
+A .dockerignore
+A .github/workflows/ci.yml
+M AGENTS.md
+A Dockerfile
+M backend/medequiflow/api.py
+A backend/medequiflow/release.py
+A backend/tests/test_release_operations.py
+A docs/DEPLOYMENT_SPEC.md
+M docs/PROGRESS.md
+M frontend/e2e/appearance.ts
+M frontend/e2e/workflows.spec.ts
+M frontend/playwright.config.ts
+A scripts/check-release-context.sh
+A scripts/local-release.sh
+```
+
+## CP 9.8 findings resolved · final Phase 9 owner approval pending
+
+**High — exact recovery.** The cache-independent ARM64 build resolved the same three pinned base/tool images, had the same five initial layers and runtime configuration, and produced different OCI creation/history and provenance timestamps. In layers 6–9, paths, file contents, types, links, ownership and permissions matched. Modification times changed for 4,575 virtual-environment entries, one backend layer entry, three fixture layer entries and 18 frontend layer entries. The runnable manifest changed independently of the attestation. The original image remains approved. The rebuilt manifest remains outside the launcher's allowlist.
+
+The launcher now restores a checksum-pinned, untagged ARM64 archive. Its private copy is authenticated before Docker import. A readback verified the runnable manifest, config and all nine layer blobs by size and digest. The 104,704,512-byte archive is retained outside Git at `artifacts/phase9/cp98/platform.tar` with SHA-256 `3b18a36bb58a9128a01e41b6a614b4b6fd015d98cd5b7d7c9cdd296fe7d2d586`. The imported standalone image reproduced the exact approved runnable digest `sha256:04076a35acff1a12be57f49ff2106c5e79f2cf0a2d6848e9189097cd463f3eaa`. The deployment specification records the 46-file input fingerprint and the separate owner review required for any new runnable digest.
+
+**Recovery drill.** A corrupt archive failed checksum verification. The launcher rejected the actual cache-independent rebuild. On loopback port 5198 the restored image passed both five-screen browser journeys in 47.6 seconds with the approved macOS Chrome and snapshot updates disabled. Exact plan references carried through validation, simulation and evidence export. Signature reproduced both approved hashes. Development returned output_limit and retained the verified summary download. The drill checked non-root execution, read-only root, dropped capabilities, no-new-privileges, PID and CPU limits, zero swap and the loopback binding. Rollback replaced the isolated drill container, applied the cp9.4 label and passed health. The original port-5173 container retained its ID, approved image, healthy state and zero restarts.
+
+A separate port-5199 assessment exercised the independently built candidate by immutable ID. Both expected decision digests matched, both independent validations passed and both simulations returned six exploratory cases. Signature reproduced its canonical envelope SHA-256. Development reproduced its 1,453-byte summary byte-for-byte after the expected full-suite output_limit. These checks support behavioral equivalence of this candidate. They confer no replacement approval.
+
+**Medium — CI parity.** CI now sets RAM and combined RAM/swap to 1 GiB and asserts the effective Docker memory, swap and CPU settings. Actionlint, shell syntax and the local parity regression passed. Read-only GitHub inspection confirmed ZERO_COST_CI_CONFIRMED remains disabled. No hosted job ran.
+
+**Low — approval records.** AGENTS.md and the deployment specification now record CP 9.7 owner acceptance and the pending final owner gate. Historical results remain in place. This correction touched those two documents, this progress log, the CI workflow, the local launcher and the new recovery regression script.
+
+**Disposition.** No technical blocker remains for the authorized local release. Exact recovery depends on retention of the verified archive. The rehearsal used the existing Docker engine with a separate image identity and container. Independent media and a fresh-host restore were not verified. Public hosting and native remote CI remain unverified. The previous full-suite record is 423 backend and 74 frontend passes. CP 9.7 evidence covers the unchanged UI and 30 visual baselines. Scientific records, locks and fixtures were preserved. No scientific evaluation was repeated. Final Phase 9 owner approval is pending.
+
+**Exact revised Phase 9 commit manifest relative to b74e7ea.** All 15 paths are unstaged.
+
+```text
+A .dockerignore
+A .github/workflows/ci.yml
+M AGENTS.md
+A Dockerfile
+M backend/medequiflow/api.py
+A backend/medequiflow/release.py
+A backend/tests/test_release_operations.py
+A docs/DEPLOYMENT_SPEC.md
+M docs/PROGRESS.md
+M frontend/e2e/appearance.ts
+M frontend/e2e/workflows.spec.ts
+M frontend/playwright.config.ts
+A scripts/check-release-context.sh
+A scripts/check-release-recovery.sh
+A scripts/local-release.sh
+```
+
+## Final owner approval · Phase 9 technically complete · Git merge pending
+
+The owner approved CP 9.8 and Phase 9 for the verified local Linux ARM64 release at 1 GiB RAM and one vCPU. All three review findings are resolved. Recorded evidence includes 423 backend and 74 frontend test passes, both five-screen browser journeys, canonical Signature evidence, Development summary fallback, corrupt archive and unauthorized image rejection, isolated rollback and CI resource parity. This approval covers the local release. The independently rebuilt candidate demonstrated behavioral equivalence and produced a different runnable digest. Fresh-host recovery, public deployment and GitHub-hosted CI remain unverified.
+
+| Approved recovery item | Identity |
+| --- | --- |
+| Local release tag | `medequiflow:cp9.6-local` |
+| Original image index | `sha256:004a97b6c03546b74b7352182d5e74a1fcfb72fa8faaf8c4839ec186759e969f` |
+| Exact restored ARM64 runnable manifest | `sha256:04076a35acff1a12be57f49ff2106c5e79f2cf0a2d6848e9189097cd463f3eaa` |
+| Archive relative to repository root | `artifacts/phase9/cp98/platform.tar` |
+| Archive SHA-256 | `3b18a36bb58a9128a01e41b6a614b4b6fd015d98cd5b7d7c9cdd296fe7d2d586` |
+
+Retain the verified archive bytes on separate owner-controlled offline media. Verify the backup against the SHA-256 above. A separate-media copy has not been verified. Git excludes the generated archives. From the repository root, restore the recorded archive with `bash scripts/local-release.sh restore artifacts/phase9/cp98/platform.tar`. The launcher verifies the checksum before import and the approved runnable identity afterward.
+
+At approval recording, the tracked and untracked changes matched the preceding 15-path manifest against b74e7ea. Read-only checks confirmed the archive checksum, both dependency locks, published fixture, frozen partitions, execution files, statistics and scientific evidence bundles. Git exclusions remained effective and the private repository's ZERO_COST_CI_CONFIRMED gate was disabled. No tests, builds or evaluations were rerun. The feature branch awaits commit, PR and merge.

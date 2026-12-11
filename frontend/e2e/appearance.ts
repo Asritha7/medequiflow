@@ -58,7 +58,8 @@ export async function checkContrast(page: Page) {
 
 export async function visualMatrix(page: Page, screen: string) {
   // Desktop system font, macOS, installed Chrome. Baselines are browser-version specific.
-  expect(page.context().browser()?.version()).toBe("158.0.8127.89");
+  const comparePixels = process.platform === "darwin";
+  if (comparePixels) expect(page.context().browser()?.version()).toBe("158.0.8127.89");
   let text = Infinity, graphics = Infinity;
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -83,7 +84,7 @@ export async function visualMatrix(page: Page, screen: string) {
         b.textContent!.trim().length > 1 && b.querySelector('[aria-hidden="true"]')?.textContent))).toBe(true);
       const ratios = await checkContrast(page);
       text = Math.min(text, ratios.text); graphics = Math.min(graphics, ratios.graphics);
-      await expect(page).toHaveScreenshot(screen + "-" + width + "-" + theme + ".png", { fullPage: true, caret: "hide" });
+      if (comparePixels) await expect(page).toHaveScreenshot(screen + "-" + width + "-" + theme + ".png", { fullPage: true, caret: "hide" });
     }
     if (width === 320) {
       // Exercise a real horizontal scroll region, preserving its start position for later assertions.

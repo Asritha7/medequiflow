@@ -1,0 +1,91 @@
+name: Release verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Linux AMD64 regression and container journeys
+    # A private repository draws from the owner's shared compute allowance.
+    if: github.event.repository.visibility == 'public' || vars.ZERO_COST_CI_CONFIRMED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@85856786d1ce8acfbcc2f13a5f3fbd6b938f9f41 # v7.1.2
+        with:
+          version: '0.13.10'
+          python-version: '3.12.16'
+          enable-cache: false
+      - name: Locked backend regression
+        working-directory: backend
+        run: |
+          uv sync --locked --no-build
+          uv pip check
+          uv run --locked --offline python -m pytest -q
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.20.0'
+      - name: Locked frontend checks and production build
+        working-directory: frontend
+        run: |
+          npm install --global npm@11.13.0 --no-audit --no-fund
+          npm ci --engine-strict --strict-peer-deps --no-audit --no-fund
+          npm ls --all > /dev/null
+          npm run lint
+          npm test
+          npm run build
+      - name: Verify release inputs and Docker context
+        run: |
+          git diff --exit-code HEAD -- backend/uv.lock frontend/package-lock.json datasets/synthetic/development.json
+          sha256sum --check <<'HASHES'
+          2c0ee7d5b7164547bd7df0f894989fd66063c09a073011e64200f05606996e09  backend/uv.lock
+          1b0d2b076001b9f61d328ef0e1e8cc075abf5a749f41a9667709f02734efc17e  frontend/package-lock.json
+          0925b6f5ce458945ff19d4950a3a94381bb182d05904d54dfb1d635c454e4a72  datasets/synthetic/development.json
+          HASHES
+          bash scripts/check-release-context.sh
+      - name: Build and start the native release image
+        run: |
+          test "$(uname -m)" = x86_64
+          docker build --platform linux/amd64 -t medequiflow:ci .
+          test "$(docker image inspect -f '{{.Os}}/{{.Architecture}}' medequiflow:ci)" = linux/amd64
+          docker image inspect -f '{{.Id}}' medequiflow:ci
+          docker run -d --name medequiflow-ci -p 127.0.0.1:5173:8000 \
+            --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,noexec,nosuid,size=16m --memory 1g --memory-swap 1g --cpus 1 --pids-limit 128 \
+            --log-driver local --log-opt max-size=1m --log-opt max-file=3 \
+            --stop-timeout 40 medequiflow:ci
+          test "$(docker inspect -f '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}' medequiflow-ci)" = '1073741824 1073741824 1000000000'
+          for _ in {1..45}; do
+            if [ "$(docker inspect -f '{{.State.Health.Status}}' medequiflow-ci)" = healthy ]; then break; fi
+            sleep 1
+          done
+          test "$(docker inspect -f '{{.State.Health.Status}}' medequiflow-ci)" = healthy
+          curl --fail --silent --show-error http://127.0.0.1:5173/api/health
+          test "$(docker exec medequiflow-ci id -u)" = 10001
+          for route in /missing.js /datasets/synthetic/development.json /artifacts/ /.git/config; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:5173$route")" = 404
+          done
+      - name: Both-profile browser and evidence smoke (Linux functional)
+        working-directory: frontend
+        run: |
+          google-chrome --version
+          npm run test:e2e -- --update-snapshots=none
+      - name: Stop release container
+        if: always()
+        run: |
+          if docker container inspect medequiflow-ci >/dev/null 2>&1; then
+            docker stop -t 40 medequiflow-ci
+            test "$(docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' medequiflow-ci)" = '0 false'
+          fi

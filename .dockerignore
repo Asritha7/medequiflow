@@ -1,0 +1,30 @@
+# Deny by default, including .git, credentials, raw/held-out data, evidence,
+# local environments, caches, build outputs, and browser snapshots.
+**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/public/appearance.js
+!frontend/src/**/*.ts
+!frontend/src/**/*.tsx
+!frontend/src/**/*.css
+frontend/src/**/*.test.ts
+frontend/src/**/*.test.tsx
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/medequiflow/__init__.py
+!backend/medequiflow/api.py
+!backend/medequiflow/api_service.py
+!backend/medequiflow/envelope.py
+!backend/medequiflow/forecasting.py
+!backend/medequiflow/models.py
+!backend/medequiflow/optimization.py
+!backend/medequiflow/planning_fixtures.py
+!backend/medequiflow/projection.py
+!backend/medequiflow/release.py
+!backend/medequiflow/synthetic.py
+!backend/medequiflow/validation.py
+!backend/medequiflow/verification.py
+!datasets/synthetic/development.json
