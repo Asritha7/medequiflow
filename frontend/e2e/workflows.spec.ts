@@ -27,9 +27,14 @@ async function downloaded(page: Page, response: Response, ref: wire.PlanRef, for
     const text = bytes.toString();
     const digest = createHash("sha256").update(text.slice(text.indexOf(',"payload":') + 11, text.lastIndexOf(',"summary":'))).digest("hex");
     expect(digest).toBe(packet.content_digest);
+    expect(digest).toBe("69928c5df9cb0ba032a527337a5350ccebbfe32a94a443e0d977f1d358f3c316");
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe("630da3a939591fdee4b30c1684df1f1424f799e5506da84705eded0b624d85de");
     await expect(page.locator(".delivered")).toContainText(digest);
     console.log("Signature canonical payload", digest);
-  } else await expect(page.locator(".report-summary")).toHaveText(bytes.toString());
+  } else {
+    expect(bytes.length).toBe(ref.profile === "signature" ? 1433 : 1453);
+    await expect(page.locator(".report-summary")).toHaveText(bytes.toString());
+  }
 }
 
 for (const profile of ["signature", "development"] as const) {
@@ -218,12 +223,12 @@ test("late actual forecast, System changes, cancellation and a fresh retry", asy
   await expect(page.locator(".projection-panel")).toBeVisible();
 });
 
-test("native 200% Chrome zoom, reflow and theme persistence across deep links", async ({ playwright }) => {
+test("native 200% Chrome zoom, reflow and theme persistence across deep links", async ({ playwright, baseURL, launchOptions }) => {
   // Native browser zoom needs a non-incognito profile. Empty path creates an isolated temporary one.
-  const context = await playwright.chromium.launchPersistentContext("", { channel: "chrome", viewport: null, deviceScaleFactor: undefined, args: ["--window-size=1440,900"], reducedMotion: "reduce" });
+  const context = await playwright.chromium.launchPersistentContext("", { ...launchOptions, baseURL, channel: "chrome", viewport: null, deviceScaleFactor: undefined, args: ["--window-size=1440,900"], reducedMotion: "reduce" });
   try {
     const page = context.pages()[0];
-    await page.goto("http://127.0.0.1:5173/");
+    await page.goto("/");
     const normal = await page.evaluate(() => ({ width: innerWidth, ratio: devicePixelRatio }));
     const settings = await context.newPage(); await settings.goto("chrome://settings/appearance");
     await settings.evaluate(() => {
@@ -236,7 +241,7 @@ test("native 200% Chrome zoom, reflow and theme persistence across deep links", 
     await page.getByRole("combobox", { name: "Theme", exact: true }).selectOption("dim");
     for (const [id, title, ready] of [["command-centre", "Command Centre", ".ledger tbody tr"], ["shortage-radar", "Shortage Radar", ".signature-radar"], ["continuity-planner", "Continuity Planner", ".plan-steps"],
     ["scenario-laboratory", "Scenario Laboratory", "main .radar-link"], ["impact-evidence", "Impact & Evidence", ".benchmarks"]]) {
-      await page.goto("http://127.0.0.1:5173/#/" + id); await page.reload();
+      await page.goto("/#/" + id); await page.reload();
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
       await expect(page.locator(ready).first()).toBeVisible();
       await expect(page.getByRole("combobox", { name: "Synthetic profile" })).toBeVisible();

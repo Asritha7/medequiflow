@@ -7,7 +7,8 @@ export default defineConfig({
   timeout: 180_000,
   expect: { timeout: 10_000, toHaveScreenshot: { animations: "disabled", maxDiffPixels: 0 } },
   use: {
-    baseURL: "http://127.0.0.1:5173",
+    baseURL: process.env.MEDEQUIFLOW_TEST_ORIGIN ?? "http://127.0.0.1:5173",
+    launchOptions: { executablePath: process.env.MEDEQUIFLOW_CHROME_PATH },
     channel: "chrome", viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1,
     actionTimeout: 12_000, colorScheme: "light", contextOptions: { reducedMotion: "reduce" }, locale: "en-US", timezoneId: "UTC"
   },

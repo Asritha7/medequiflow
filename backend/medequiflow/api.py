@@ -158,6 +158,10 @@ class ResponseLimitError(Exception):
     """Reject a prepared response before handing its headers to ASGI send."""
 
 
+class DeliveryTimeout(OSError):
+    """The response exceeded its transport-write budget."""
+
+
 class DeliveryProtocol(H11Protocol):
     """Keep the HTTP cycle open until its content-length body leaves asyncio's buffer."""
 
@@ -180,6 +184,7 @@ class DeliveryProtocol(H11Protocol):
             await send({**message, "more_body": True} if final else message)
             await self.flow.drain()
             if self.closed.is_set():
+                self.scope["delivery_outcome"] = "disconnected"
                 return
             if self.transport.get_write_buffer_size():
                 raise OSError("Transport did not drain.")
@@ -256,7 +261,8 @@ class ReadAdmission:
                         await deliver(send, message)
             except TimeoutError:
                 # Headers may already be on the wire. Abort the transport without a second response.
-                raise OSError("Response delivery timed out.") from None
+                scope["delivery_outcome"] = "write_timeout"
+                raise DeliveryTimeout("Response delivery timed out.") from None
 
         try:
             if len(scope["query_string"]) > 1024:
@@ -410,9 +416,17 @@ def benchmarks(query: Annotated[Select, Query()]) -> Benchmarks:
 async def heavy_response(request: Request, query: Record, operation: str) -> Response:
     # A separate process allows the outer deadline to stop native CP-SAT as well as Python work.
     deadline = request.scope["planning_deadline"]
-    spawn = asyncio.create_task(asyncio.create_subprocess_exec(
-        sys.executable, "-m", "medequiflow.api_service", operation, str(deadline),
-        stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL))
+    event = request.scope.get("worker_event")
+
+    async def start_worker():
+        process = await asyncio.create_subprocess_exec(
+            sys.executable, "-m", "medequiflow.api_service", operation, str(deadline),
+            stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+        if event:
+            event("worker_started", pid=process.pid)
+        return process
+
+    spawn = asyncio.create_task(start_worker())
     disconnect = asyncio.create_task(request.receive())
     read = None
     try:
@@ -439,7 +453,7 @@ async def heavy_response(request: Request, query: Record, operation: str) -> Res
             summary = status == 200 and isinstance(query, service.ReportSelect) and query.format == "summary"
             return Response(output[3:], status_code=status, media_type="text/plain" if summary else "application/json")
     finally:
-        cleanup = asyncio.create_task(reap_worker(spawn, disconnect, read))
+        cleanup = asyncio.create_task(reap_worker(spawn, disconnect, read, event))
         try:
             await asyncio.shield(cleanup)
         except asyncio.CancelledError:
@@ -447,7 +461,7 @@ async def heavy_response(request: Request, query: Record, operation: str) -> Res
             raise
 
 
-async def reap_worker(spawn, disconnect, read):
+async def reap_worker(spawn, disconnect, read, event=None):
     tasks = [disconnect] if read is None else [disconnect, read]
     for task in tasks:
         task.cancel()
@@ -462,6 +476,8 @@ async def reap_worker(spawn, disconnect, read):
         while await process.stdout.read(65536):
             pass
     await process.wait()
+    if event:
+        event("worker_reaped", pid=process.pid, returncode=process.returncode)
 
 
 @app.post("/api/forecast", response_model=service.ForecastResult)
