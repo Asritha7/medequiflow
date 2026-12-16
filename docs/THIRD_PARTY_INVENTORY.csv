@@ -414,20 +414,20 @@ shipped Python wheel,typing_extensions,4.16.0,PSF-2.0,licenses/LICENSE
 shipped Python wheel,typing-inspection,0.4.5,MIT,licenses/LICENSE
 shipped Python wheel,tzdata,2026.6,Apache-2.0,licenses/LICENSE; licenses/licenses/LICENSE_APACHE
 shipped Python wheel,uvicorn,0.55.0,BSD-3-Clause,licenses/LICENSE.md
-shipped web asset,appearance.js,47a7af63cd9272eca01de3115adad44f2295265f62f2c9609ae8914b07d15995,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,ContinuityPlanner-Cr1RNMji.js,12fdecb0e9a668b08174f2187ce0e3d678c23509fc727f61f7a0737676fa4fb1,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,ImpactEvidence-CReiAv_0.css,01df4e68de3493e9d50a25554a446f1e5fbd10168e3f848b66634bef1dffc272,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,ImpactEvidence-WUtVGZV0.js,a0f6044b39a72a41c839773b23ef1b64861836c7e21b906ad2824d210fce28fc,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,Rectangle-zuRZW-AX.js,c765a9631d92dc8a2d546b9baa3808ff2f794068e4ef485ddb91c49bb9cc197c,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,ScenarioLaboratory-BtGmU4cN.js,00a1eade32016acf6433d3793a7ea24658670f519ee29a453d4c65b7902c4364,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,ShortageRadar-Cnr1XuwX.js,5619cb474d67e2582d87829a2d510b40a7d61301a9d2fee0a51bef10cab604e1,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,index-BtAkuF60.css,94726d6e12d666ff7cc9b3c2e5fd198f67314250254cc44c39bd7b035a08b47c,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,index-D6X_f1xW.js,b6cd1ce0c1241c486aba8550654396e81ef7daf1c7a6603c82941b03f17c0c12,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,planner-Bji_x-Je.css,b76ab83ed2ebca7da606f5836fa1863d020493aa4033258fbd394d8b1b76fd2f,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,planner-DybJ4kKb.js,fe376f6aad7ff61a26a2ff3b6b50e37c3fd1834714530e6ccf17367941372115,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,radar-BHzXFtfk.css,320c45da7ac0875626c034e60d1ef20622c3bc1fbdbdfebdb1e10662c0d92f22,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,radar-Br6oCE46.js,6b48d2c7a9248184e60bf2b32961f5052d40c140acd4f375f2cadfe62de34ec3,bundle requires module-to-notice mapping,0 banner comments; 
-shipped web asset,index.html,83fd57e3e5c5912f9d8cf05a6280151129df83670b126fea073fb242f64ff271,bundle requires module-to-notice mapping,0 banner comments; 
+shipped web asset,appearance.js,47a7af63cd9272eca01de3115adad44f2295265f62f2c9609ae8914b07d15995,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ContinuityPlanner-Cr1RNMji.js,12fdecb0e9a668b08174f2187ce0e3d678c23509fc727f61f7a0737676fa4fb1,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ImpactEvidence-CReiAv_0.css,01df4e68de3493e9d50a25554a446f1e5fbd10168e3f848b66634bef1dffc272,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ImpactEvidence-WUtVGZV0.js,a0f6044b39a72a41c839773b23ef1b64861836c7e21b906ad2824d210fce28fc,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,Rectangle-zuRZW-AX.js,c765a9631d92dc8a2d546b9baa3808ff2f794068e4ef485ddb91c49bb9cc197c,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ScenarioLaboratory-BtGmU4cN.js,00a1eade32016acf6433d3793a7ea24658670f519ee29a453d4c65b7902c4364,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ShortageRadar-Cnr1XuwX.js,5619cb474d67e2582d87829a2d510b40a7d61301a9d2fee0a51bef10cab604e1,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,index-BtAkuF60.css,94726d6e12d666ff7cc9b3c2e5fd198f67314250254cc44c39bd7b035a08b47c,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,index-D6X_f1xW.js,b6cd1ce0c1241c486aba8550654396e81ef7daf1c7a6603c82941b03f17c0c12,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,planner-Bji_x-Je.css,b76ab83ed2ebca7da606f5836fa1863d020493aa4033258fbd394d8b1b76fd2f,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,planner-DybJ4kKb.js,fe376f6aad7ff61a26a2ff3b6b50e37c3fd1834714530e6ccf17367941372115,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,radar-BHzXFtfk.css,320c45da7ac0875626c034e60d1ef20622c3bc1fbdbdfebdb1e10662c0d92f22,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,radar-Br6oCE46.js,6b48d2c7a9248184e60bf2b32961f5052d40c140acd4f375f2cadfe62de34ec3,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,index.html,83fd57e3e5c5912f9d8cf05a6280151129df83670b126fea073fb242f64ff271,bundle requires module-to-notice mapping,0 banner comments;
 uv lock,absl-py,2.5.1,Apache-2.0,See shipped wheel rows for image membership
 uv lock,annotated-doc,0.0.7,MIT,See shipped wheel rows for image membership
 uv lock,annotated-types,0.8.0,MIT,See shipped wheel rows for image membership
