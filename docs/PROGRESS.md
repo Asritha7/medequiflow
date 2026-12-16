@@ -1113,3 +1113,99 @@ The owner approved CP 9.8 and Phase 9 for the verified local Linux ARM64 release
 Retain the verified archive bytes on separate owner-controlled offline media. Verify the backup against the SHA-256 above. A separate-media copy has not been verified. Git excludes the generated archives. From the repository root, restore the recorded archive with `bash scripts/local-release.sh restore artifacts/phase9/cp98/platform.tar`. The launcher verifies the checksum before import and the approved runnable identity afterward.
 
 At approval recording, the tracked and untracked changes matched the preceding 15-path manifest against b74e7ea. Read-only checks confirmed the archive checksum, both dependency locks, published fixture, frozen partitions, execution files, statistics and scientific evidence bundles. Git exclusions remained effective and the private repository's ZERO_COST_CI_CONFIRMED gate was disabled. No tests, builds or evaluations were rerun. The feature branch awaits commit, PR and merge.
+
+## Phase 9 merged · CP 10.1 submission specification awaiting owner approval
+
+PR #8 merged Phase 9 at `8a89ff8`. Approved local verification comprised 423 backend tests, 74 frontend tests, six container browser tests and 30 macOS visual comparisons. The local ARM64 release, frozen scientific results and recovery limitations retain their Phase 9 disposition. ZERO_COST_CI_CONFIRMED remains disabled.
+
+[The CP 10.1 proposal](SUBMISSION_SPEC.md) specifies the submission narrative, scientific claims, two-profile demonstration, media, judge access and sequential CP 10.2–10.8 gates. Organizer identity, rules, deadline, rubric and permitted access remain open. Changes cover only AGENTS.md, this log and the new specification. Review used existing records. No experiments or tests were rerun and additional expenditure was zero. Stop for owner approval of CP 10.1.
+
+## CP 10.1 approved · CP 10.2 contest verification awaiting owner review
+
+The owner approved the submission specification and selected the GeeksforGeeks × OpenAI Build with Codex month-long contest. The [requirements matrix](COMPETITION_REQUIREMENTS.md) records the official program and prize-contest statements, applicant conditions and questions about participant eligibility, prior work, judging, deadline, portal, evidence and judge access. The published information does not establish MedEquiFlow's contest eligibility. Workshop certificate instructions apply to a separate step.
+
+Documentation changes cover the matrix, submission specification, AGENTS.md and this log. Review used organizer material and existing project records. No form submission, organizer contact, publication, expense or application change occurred. ZERO_COST_CI_CONFIRMED remains disabled. Stop for CP 10.2 owner approval.
+
+## CP 10.2 technically approved · CP 10.3 repository presentation awaiting owner review
+
+The owner approved the competition investigation with eligibility, official deadline, format, rubric and judge access still unresolved. The [root README](../README.md) introduces both synthetic profiles, the five screens, paired outcomes and donor trade-offs, local verification limits, Codex assistance and the approved release commands. The [architecture guide](ARCHITECTURE.md) traces components, stateless decision continuation, independent replay, evidence export and container recovery.
+
+CP 10.3 changes are limited to those two documents, AGENTS.md and this log. Documentation review compared claims with approved results, commands with the release launcher and report generator, and component relationships with implementation. The README embeds an existing approved macOS baseline. Application and browser counts are historical. No tests, builds, experiments or publication were needed. Additional expenditure was zero. ZERO_COST_CI_CONFIRMED remains disabled. Stop for CP 10.3 owner approval.
+
+## CP 10.3 technically approved · CP 10.4 scientific brief awaiting owner approval
+
+The owner approved the README and architecture guide. The [scientific brief](SCIENTIFIC_BRIEF.md) documents all seven strategies, paired targets, donor-harm attribution, the dated seed 9000 shipment, required verification and residual disruption risk. Its presentation index points to existing local evidence-v2 exhibits. Scientific limitations include the synthetic intervention population and post-execution binding of aggregation code.
+
+Changes cover the brief, AGENTS.md and this log. Read-only checks covered the revised manifest identity and its 23 deliverable digests, numerical tables, daily ledgers, exhibit paths and documentation links. No experimental run, evidence regeneration or publication occurred. Additional expenditure was zero. ZERO_COST_CI_CONFIRMED remains disabled. Stop for CP 10.4 owner approval.
+
+## CP 10.4 technically approved · CP 10.5 demonstration awaiting owner approval
+
+The owner approved the scientific brief. The [demo guide and screenshot inventory](DEMO_GUIDE.md) cover five screens on both synthetic profiles. A fresh pinned macOS Chrome session used the existing healthy cp9.6 container on loopback. Image index and ARM64 manifest matched approval. Both decision digests, downstream request references, Signature JSON identities and the retained Development text download matched release evidence. Health passed after capture.
+
+Twelve unedited viewport PNGs reside in the ignored local directory `artifacts/phase10/cp105/`, across Light, Dim and Dark with two mobile views. Visual review covered content, chart and table framing, stale and blocked states, and both export outcomes. Both mobile captures use responsive desktop Chrome emulation. Changes cover AGENTS.md, this log and the demo guide plus ignored images. No build, regression baseline update, scientific rerun, deck, video or publication. Competition conditions remain open. Zero additional expenditure. ZERO_COST_CI_CONFIRMED remains disabled. Stop for CP 10.5 owner approval.
+
+## CP 10.5 approved · CP 10.6 local presentation awaiting owner approval
+
+The owner approved the demo guide and all twelve screenshots technically and visually. The [presentation guide](PRESENTATION_GUIDE.md) maps the twelve-slide judge narrative to eight approved captures, technical documents and frozen evidence. The editable PowerPoint and fixed-layout PDF preview reside under the ignored local directory `artifacts/phase10/cp106/`. Speaker notes include evidence references. The slide count and suggested timing are internal.
+
+Review covered slide renders, screenshot identity, notes, scientific values and release scope. Changes cover the guide, AGENTS.md, this log and the two ignored deliverables. No application, experiment, baseline, publication, dependency or visibility changes. Additional expenditure was zero. ZERO_COST_CI_CONFIRMED remains disabled. Stop before CP 10.7 for owner approval.
+
+## CP 10.6 preliminary technical review accepted · refined deck awaiting final visual approval
+
+The owner accepted the scientific content and requested a focused visual pass. The revised PowerPoint and PDF are under `artifacts/phase10/cp106/refined/`. Original CP 10.6 artifact checksums were preserved. The [presentation guide](PRESENTATION_GUIDE.md) records the two versions and the revised evidence framing. Changes include the cover descriptor, distinct F03 donor and F02 recipient evidence, matched-replay and architecture diagrams, enlarged screenshot excerpts, the proportional 500/200/100 case breakdown and the requested closing message.
+
+Inspection covered all twelve slide renders, notes and source references, the embedded evidence images and the scientific values. The engineering notes describe Codex assistance and checkpoint-based regression verification and review. This pass changed the two documentation records and two ignored presentation artifacts. Additional expenditure was zero. ZERO_COST_CI_CONFIRMED remains disabled. Stop at the CP 10.6 final owner approval gate.
+
+## CP 10.6 finally approved · CP 10.7 draft package awaiting owner review
+
+The owner approved the refined presentation technically and visually. The [video guide](VIDEO_GUIDE.md) supplies two timed scripts, navigation, evidence cues and local recording instructions. The [submission checklist](SUBMISSION_CHECKLIST.md) distinguishes prepared materials, owner recording, organizer requirements and final authorization. Docker checks identified the approved cp9.6 image index, ARM64 manifest and healthy synthetic API on IPv4 loopback. QuickTime Player and macOS Screenshot are available. Actual owner narration, footage, captions, transcript reconciliation and final playback review remain pending.
+
+The ignored CP 10.7 archive contains 26 allowlisted payload files and MANIFEST.sha256, including the approved deck pair, twelve authentic PNGs and four digest-checked scientific tables. Archive readback matched every payload. A companion checksum identifies the ZIP. Changes cover the two new guides, AGENTS.md, this log and local package artifacts. The repository stays private. No submission, experiment regeneration, installation or additional expenditure. ZERO_COST_CI_CONFIRMED stays disabled. Stop at CP 10.7 for owner approval.
+
+## December 16 · CP 10.7 requirements reconciliation awaiting owner review
+
+The organizer now identifies the mandatory public repository, Codex Evidence Pack and live URL or runnable release, plus five criteria totaling 100 points. The owner reports November 29 attendance, giving an expected December 29 deadline under the published one-month rule. December 20 remains the internal target. The organizer link resolved to the supplied form; Google required sign-in (HTTP 401). Exact fields, cutoff and timezone remain unverified. The [audit](COMPETITION_REQUIREMENTS.md) distinguishes organizer-page confirmation from owner-supplied form details and maps all eight lifecycle stages.
+
+Read-only checks covered Git dates and merge history, local session model/effort metadata, CI triggers, archive presence, release and engineering records. The public-repository CI condition can bypass the disabled variable on push/PR; a pre-publication control requires separate approval. The current private ZIP predates this reconciliation. Public clearance, evidence-pack assembly, private eligibility attestation and clean-machine release verification remain pending. The video is supplementary under the published list. Documentation changes cover AGENTS.md, README.md, the requirements, submission spec/checklist, video, demo and presentation guides and this log. No application, lock, experiment, artifact, hosted CI or external publication changes. Zero additional expenditure. Stop for owner review before CP 10.8.
+
+## Competition reconciliation approved · dedicated Codex Evidence Pack awaiting owner review
+
+The [local judge pack](CODEX_EVIDENCE_PACK.md) maps all eight lifecycle stages to the official five-criterion rubric. Its twelve-entry index identifies commits, merged PRs, checkpoint findings, files and project-scoped owner interactions. Specific Phase 9 prompts could be paired with model and effort records. Relevant Phase 10 prompts had a model label and no recorded effort. Earlier settings and contemporaneous model-selection rationales remain unknown. The pack distinguishes local automation and CI implementation from unverified hosted execution.
+
+The seven-page self-contained PDF and separate evidence index are under `artifacts/phase10/codex-evidence-pack/`. Readback checked rubrics, source identifiers, authentic excerpts, scientific evidence and PDF contents. All seven pages were rendered and visually inspected. Changes cover the pack, AGENTS.md, SUBMISSION_CHECKLIST.md and this log, plus the two ignored local deliverables. The prior ZIP retains its original bytes. Public clearance and owner attestations remain pending. Zero additional expenditure. ZERO_COST_CI_CONFIRMED remains disabled. Stop at the dedicated Evidence Pack owner approval gate before CP 10.8.
+
+## December 16, 2026 · Final Evidence Pack supplement
+
+The owner supplied six retrospective declarations covering individual contribution, project start, motivation, model preference, prior work and bounded inclusion permission. See [Owner attestation](OWNER_ATTESTATION.md) and [Evidence Pack](CODEX_EVIDENCE_PACK.md). The private historical inventory binds 22 original frames to SHA-256 digests. Twenty show GPT-6.2-Astra with Medium effort and two show GPT-6-Luna with Medium effort. CP 3.6 has observations of both configurations. Phase 1 and per-turn selection reasoning remain undocumented.
+
+The nine-page PDF, source, index and four sanitized crops are under `artifacts/phase10/codex-evidence-pack/final-owner-review/`; the previous seven-page version remains in `refined/`. All nine pages were rendered and inspected. Third-party rights, eligibility and external distribution remain open. Hosted CI remains unverified and ZERO_COST_CI_CONFIRMED disabled. Await final Evidence Pack owner approval before further checkpoint work.
+
+## December 16, 2026 · Evidence Pack approval and publication audit
+
+After independent PDF inspection, the owner gave the nine-page Evidence Pack final technical, scientific, content and visual approval. Acceptance covers eight lifecycle stages, five judging criteria, the historical model matrix, four sanitized excerpts, six dated attestations, scientific results, presentation and traceability.
+
+The [publication audit](PUBLICATION_AUDIT.md) records local history and metadata exposure, license and notice gaps, public CI conditions, a proposed evidence manifest and an ARM64 release rehearsal. Archive SHA-256 matched the approved value. Direct email exposure in nine commits, external surfaces, binary rights, repository Actions controls and anonymous/fresh-host access remain publication gates. No settings or release artifacts changed. Await publication-clearance owner review before CP 10.8.
+
+## December 16, 2026 · Publication remediation owner gate
+
+The owner approved the publication audit investigation only. Dryad and DataCite confirm version 9 and CC0-1.0. Three local hashes matched Dryad. The archive and package inspection produced a component inventory, private frontend notice collation, unapplied MIT proposal and candidate file manifest. GitHub readback found Actions enabled, no repository opt-in and two skipped jobs. No remote settings changed. Direct-email consent, binary notices and source obligations, public derivatives and access rehearsal remain open. See the [remediation findings](PUBLICATION_AUDIT.md). Await owner approval. CP 10.8 remains unopened.
+
+## December 16, 2026 · Source-build release preparation
+
+The owner approved remediation, accepted direct-email exposure in existing history, authorized MIT for original source, and withheld the prebuilt archive from distribution. Actions permissions returned disabled and the repository opt-in variable was absent. No remote change was made.
+
+New verification used git archive of 8a89ff8 in an empty temporary context with the existing Docker builder. Thirteen steps reused cache. The native Linux ARM64 build exported runnable manifest 61f58543ee9a920c7da15ec56e361e65862ec9d48c66d114161c7df32a171cfe. Loopback 5178 returned synthetic API v1 health. The Docker limits were 1073741824 bytes memory and memory-plus-swap, 1000000000 NanoCPUs, and cgroup memory.swap.max was zero. The standard macOS visual guard encountered Chrome 159 instead of its pinned 158. In a temporary test copy only visualMatrix calls were omitted. Both full functional browser journeys passed in 40.4 seconds, including forecast for Development, optimize, independent validation, scenario replay, Signature canonical export and the 1,453-byte Development summary recovered after the JSON limit. Both approved decision digests matched. The isolated container stopped gracefully and the approved local container remained healthy. No baseline, experiment or application source changed.
+
+Native AMD64, clean-engine download, fresh-host installation, Windows operation and anonymous cloning remain unverified. Earlier AMD64 tests used emulation. The original scientific and engineering results are historical. Final source-clearance review remains separate from any publication authority.
+
+## December 16, 2026 · Final source-license readback
+
+The root MIT license now carries the exact owner-confirmed attribution. Source notices and the file manifest were reconciled. Read-only GitHub checks reconfirmed repository-wide Actions disabled and no ZERO_COST_CI_CONFIRMED repository variable. Clearance reuses the successful clean-context ARM64 source build and two functional journeys above, including Signature canonical JSON and Development summary recovery. Fresh-host operation, native AMD64 and anonymous access remain unverified. The approved recovery image stays private. Final owner approval is pending.
+
+## CP 10.8 · Submission preparation
+
+Final publication clearance received owner technical approval. The owner verified eight mandatory form fields including one Evidence Pack file up to 10 MB. Video, slides and standalone scientific report are supplementary. A nine-page submission edition preserves the original scientific results and distinguishes two timestamped token observations from total project usage. The proposed first source release is v1.0.0. The 11-path source commit excludes generated evidence and the prebuilt archive. Source build verification is historical; no new experiments or container builds were performed. Local and remote tag checks found no tags, Actions disabled and the opt-in absent. Release, public visibility, anonymous checks, organizer eligibility and submission remain pending. Stop at CP 10.8 owner approval.
+
+## CP 10.8 · Final owner approval
+
+Following independent content, scientific, privacy and visual inspection, the owner approved CP 10.8 technically and for content subject to three status corrections. The submission edition now identifies the intended v1.0.0 documentation, verified repository-wide Actions disablement and absent CI opt-in, and the successful isolated ARM64 source build and both functional journeys. The exact-image recovery record and access limitations remain explicit. The nine-page PDF, editable source, companion index, ZIP and checksums were reconciled. Stop at the Git publication gate. No external delivery is authorized.

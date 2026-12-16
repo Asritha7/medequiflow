@@ -1,0 +1,459 @@
+scope,package or file,version or SHA-256,declared terms or copyright labels,notice evidence
+npm lock development,node_modules/@cacheable/memory,2.2.0,MIT,LICENSE
+npm lock development,node_modules/@cacheable/utils,2.5.0,MIT,LICENSE
+npm lock development,node_modules/@esbuild/aix-ppc64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/android-arm,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/android-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/android-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/darwin-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/darwin-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/freebsd-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/freebsd-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-arm,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-ia32,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-loong64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-mips64el,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-ppc64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-riscv64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-s390x,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/linux-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/netbsd-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/netbsd-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/openbsd-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/openbsd-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/openharmony-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/sunos-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/win32-arm64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/win32-ia32,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@esbuild/win32-x64,0.28.2,MIT,no local top-level text located
+npm lock development,node_modules/@eslint-community/eslint-utils,4.10.1,MIT,LICENSE
+npm lock development,node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys,3.4.3,Apache-2.0,LICENSE
+npm lock development,node_modules/@eslint-community/regexpp,4.12.4,MIT,LICENSE
+npm lock development,node_modules/@eslint/config-array,0.23.7,Apache-2.0,LICENSE
+npm lock development,node_modules/@eslint/config-helpers,0.7.0,Apache-2.0,LICENSE
+npm lock development,node_modules/@eslint/core,1.2.1,Apache-2.0,LICENSE
+npm lock development,node_modules/@eslint/js,10.0.1,MIT,LICENSE
+npm lock development,node_modules/@eslint/object-schema,3.0.5,Apache-2.0,LICENSE
+npm lock development,node_modules/@eslint/plugin-kit,0.7.3,Apache-2.0,LICENSE
+npm lock development,node_modules/@humanfs/core,0.19.2,Apache-2.0,LICENSE
+npm lock development,node_modules/@humanfs/node,0.16.8,Apache-2.0,LICENSE
+npm lock development,node_modules/@humanfs/types,0.15.0,Apache-2.0,no local top-level text located
+npm lock development,node_modules/@humanwhocodes/module-importer,1.0.1,Apache-2.0,LICENSE
+npm lock development,node_modules/@humanwhocodes/retry,0.4.3,Apache-2.0,LICENSE
+npm lock development,node_modules/@isaacs/nonrecursive-glob-match,1.1.0,BlueOak-1.0.0,LICENSE.md
+npm lock development,node_modules/@jridgewell/gen-mapping,0.3.13,MIT,LICENSE
+npm lock development,node_modules/@jridgewell/remapping,2.3.5,MIT,LICENSE
+npm lock development,node_modules/@jridgewell/resolve-uri,3.1.3,MIT,LICENSE
+npm lock development,node_modules/@jridgewell/sourcemap-codec,1.6.0,MIT,LICENSE
+npm lock development,node_modules/@jridgewell/trace-mapping,0.3.31,MIT,LICENSE
+npm lock development,node_modules/@keyv/bigmap,1.3.1,MIT,LICENSE
+npm lock development,node_modules/@keyv/serialize,1.1.1,MIT,LICENSE
+npm lock production dependency,node_modules/@reduxjs/toolkit,2.16.0,MIT,LICENSE
+npm lock development,node_modules/@rollup/rollup-android-arm-eabi,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-android-arm64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-android-x64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-darwin-arm64,4.69.3,MIT,LICENSE.md
+npm lock development,node_modules/@rollup/rollup-darwin-x64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-freebsd-arm64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-freebsd-x64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-arm-gnueabihf,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-arm-musleabihf,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-arm64-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-arm64-musl,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-loong64-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-loong64-musl,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-ppc64-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-ppc64-musl,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-riscv64-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-riscv64-musl,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-s390x-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-x64-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-linux-x64-musl,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-openbsd-x64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-openharmony-arm64,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-win32-arm64-msvc,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-win32-ia32-msvc,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-win32-x64-gnu,4.69.3,MIT,no local top-level text located
+npm lock development,node_modules/@rollup/rollup-win32-x64-msvc,4.69.3,MIT,no local top-level text located
+npm lock production dependency,node_modules/@standard-schema/spec,1.1.0,MIT,LICENSE
+npm lock production dependency,node_modules/@standard-schema/utils,0.3.0,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/node,4.3.5,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/oxide,4.3.5,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/oxide-android-arm64,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-darwin-arm64,4.3.5,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/oxide-darwin-x64,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-freebsd-x64,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-linux-arm-gnueabihf,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-linux-arm64-gnu,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-linux-arm64-musl,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-linux-x64-gnu,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-linux-x64-musl,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core,1.11.3,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime,1.11.3,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads,1.2.3,MIT,LICENSE
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime,1.2.2,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util,0.10.3,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib,2.8.1,0BSD,CopyrightNotice.txt; LICENSE.txt
+npm lock development,node_modules/@tailwindcss/oxide-win32-arm64-msvc,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/oxide-win32-x64-msvc,4.3.5,MIT,no local top-level text located
+npm lock development,node_modules/@tailwindcss/vite,4.3.5,MIT,LICENSE
+npm lock development,node_modules/@types/chai,5.2.3,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-array,3.2.2,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-color,3.1.3,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-ease,3.0.2,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-interpolate,3.0.4,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-path,3.1.1,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-scale,4.0.9,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-shape,3.2.0,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-time,3.0.4,MIT,LICENSE
+npm lock production dependency,node_modules/@types/d3-timer,3.0.2,MIT,LICENSE
+npm lock development,node_modules/@types/deep-eql,4.0.2,MIT,LICENSE
+npm lock development,node_modules/@types/esrecurse,4.3.1,MIT,LICENSE
+npm lock development,node_modules/@types/estree,1.0.11,MIT,LICENSE
+npm lock development,node_modules/@types/json-schema,7.0.15,MIT,LICENSE
+npm lock development,node_modules/@types/node,22.20.7,MIT,LICENSE
+npm lock production dependency,node_modules/@types/react,19.3.3,MIT,LICENSE
+npm lock development,node_modules/@types/react-dom,19.3.0,MIT,LICENSE
+npm lock production dependency,node_modules/@types/use-sync-external-store,0.0.6,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/eslint-plugin,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore,7.0.17,MIT,LICENSE-MIT
+npm lock development,node_modules/@typescript-eslint/parser,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/project-service,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/scope-manager,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/tsconfig-utils,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/type-utils,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/types,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/typescript-estree,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/utils,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@typescript-eslint/visitor-keys,8.74.0,MIT,LICENSE
+npm lock development,node_modules/@vitest/expect,3.2.7,MIT,LICENSE
+npm lock development,node_modules/@vitest/mocker,3.2.7,MIT,LICENSE
+npm lock development,node_modules/@vitest/mocker/node_modules/magic-string,0.30.21,MIT,LICENSE
+npm lock development,node_modules/@vitest/pretty-format,3.2.7,MIT,LICENSE
+npm lock development,node_modules/@vitest/runner,3.2.7,MIT,LICENSE
+npm lock development,node_modules/@vitest/snapshot,3.2.7,MIT,LICENSE
+npm lock development,node_modules/@vitest/snapshot/node_modules/magic-string,0.30.21,MIT,LICENSE
+npm lock development,node_modules/@vitest/spy,3.2.7,MIT,LICENSE
+npm lock development,node_modules/@vitest/utils,3.2.7,MIT,LICENSE
+npm lock development,node_modules/acorn,8.19.0,MIT,LICENSE
+npm lock development,node_modules/acorn-jsx,5.3.2,MIT,LICENSE
+npm lock development,node_modules/ajv,6.15.0,MIT,LICENSE
+npm lock development,node_modules/assertion-error,2.0.1,MIT,LICENSE
+npm lock development,node_modules/balanced-match,4.0.4,MIT,LICENSE.md
+npm lock development,node_modules/brace-expansion,5.1.2,MIT,LICENSE
+npm lock development,node_modules/cac,6.7.14,MIT,LICENSE
+npm lock development,node_modules/cacheable,2.5.0,MIT,LICENSE
+npm lock development,node_modules/chai,5.3.3,MIT,LICENSE
+npm lock development,node_modules/check-error,2.1.3,MIT,LICENSE
+npm lock development,node_modules/cross-spawn,7.1.2,MIT,LICENSE
+npm lock production dependency,node_modules/csstype,3.2.4,MIT,LICENSE
+npm lock production dependency,node_modules/d3-array,3.2.5,ISC,LICENSE
+npm lock production dependency,node_modules/d3-color,3.1.1,ISC,LICENSE
+npm lock production dependency,node_modules/d3-ease,3.0.2,BSD-3-Clause,LICENSE
+npm lock production dependency,node_modules/d3-format,3.1.3,ISC,LICENSE
+npm lock production dependency,node_modules/d3-interpolate,3.0.2,ISC,LICENSE
+npm lock production dependency,node_modules/d3-path,3.1.1,ISC,LICENSE
+npm lock production dependency,node_modules/d3-scale,4.0.3,ISC,LICENSE
+npm lock production dependency,node_modules/d3-shape,3.2.1,ISC,LICENSE
+npm lock production dependency,node_modules/d3-time,3.1.1,ISC,LICENSE
+npm lock production dependency,node_modules/d3-time-format,4.1.1,ISC,LICENSE
+npm lock production dependency,node_modules/d3-timer,3.0.2,ISC,LICENSE
+npm lock development,node_modules/debug,4.4.3,MIT,LICENSE
+npm lock production dependency,node_modules/decimal.js-light,2.5.1,MIT,LICENCE.md
+npm lock development,node_modules/deep-eql,5.0.2,MIT,LICENSE
+npm lock development,node_modules/deep-is,0.1.4,MIT,LICENSE
+npm lock development,node_modules/detect-libc,2.1.2,Apache-2.0,LICENSE
+npm lock development,node_modules/enhanced-resolve,5.27.1,MIT,LICENSE
+npm lock development,node_modules/es-module-lexer,1.7.0,MIT,LICENSE
+npm lock production dependency,node_modules/es-toolkit,1.53.2,MIT,LICENSE; NOTICE
+npm lock development,node_modules/esbuild,0.28.2,MIT,LICENSE.md
+npm lock development,node_modules/escape-string-regexp,4.0.0,MIT,license
+npm lock development,node_modules/eslint,10.16.0,MIT,LICENSE
+npm lock development,node_modules/eslint-scope,9.1.2,BSD-2-Clause,LICENSE
+npm lock development,node_modules/eslint-visitor-keys,5.0.1,Apache-2.0,LICENSE
+npm lock development,node_modules/espree,11.2.0,BSD-2-Clause,LICENSE
+npm lock development,node_modules/esquery,1.7.0,BSD-3-Clause,license.txt
+npm lock development,node_modules/esrecurse,4.3.0,BSD-2-Clause,no local top-level text located
+npm lock development,node_modules/estraverse,5.3.0,BSD-2-Clause,LICENSE.BSD
+npm lock development,node_modules/estree-walker,3.0.3,MIT,LICENSE
+npm lock development,node_modules/esutils,2.0.3,BSD-2-Clause,LICENSE.BSD
+npm lock production dependency,node_modules/eventemitter3,5.0.4,MIT,LICENSE
+npm lock development,node_modules/expect-type,1.4.0,Apache-2.0,LICENSE
+npm lock development,node_modules/fast-deep-equal,3.1.3,MIT,LICENSE
+npm lock development,node_modules/fast-json-stable-stringify,2.1.0,MIT,LICENSE
+npm lock development,node_modules/fast-levenshtein,2.0.6,MIT,LICENSE.md
+npm lock development,node_modules/fdir,6.5.0,MIT,LICENSE
+npm lock development,node_modules/file-entry-cache,11.1.5,MIT,LICENSE
+npm lock development,node_modules/find-up,5.0.0,MIT,license
+npm lock development,node_modules/flat-cache,6.1.23,MIT,LICENSE
+npm lock development,node_modules/flatted,3.5.1,ISC,LICENSE
+npm lock development,node_modules/fsevents,2.3.3,MIT,LICENSE
+npm lock development,node_modules/glob-parent,6.0.2,ISC,LICENSE
+npm lock development,node_modules/graceful-fs,4.2.12,BlueOak-1.0.0,LICENSE.md
+npm lock development,node_modules/hashery,1.5.1,MIT,LICENSE
+npm lock development,node_modules/hookified,1.15.1,MIT,LICENSE
+npm lock development,node_modules/ignore,5.3.2,MIT,LICENSE-MIT
+npm lock production dependency,node_modules/immer,11.2.14,MIT,LICENSE
+npm lock development,node_modules/imurmurhash,0.1.4,MIT,no local top-level text located
+npm lock production dependency,node_modules/internmap,2.0.3,ISC,LICENSE
+npm lock development,node_modules/is-extglob,2.1.1,MIT,LICENSE
+npm lock development,node_modules/is-glob,4.0.3,MIT,LICENSE
+npm lock development,node_modules/isexe,2.0.0,ISC,LICENSE
+npm lock development,node_modules/jiti,2.7.0,MIT,LICENSE
+npm lock development,node_modules/js-tokens,9.0.1,MIT,LICENSE
+npm lock development,node_modules/json-schema-traverse,0.4.1,MIT,LICENSE
+npm lock development,node_modules/json-stable-stringify-without-jsonify,1.0.1,MIT,LICENSE
+npm lock development,node_modules/keyv,5.6.0,MIT,LICENSE
+npm lock development,node_modules/levn,0.4.1,MIT,LICENSE
+npm lock development,node_modules/lightningcss,1.33.0,MPL-2.0,LICENSE
+npm lock development,node_modules/lightningcss-android-arm64,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-darwin-arm64,1.33.0,MPL-2.0,LICENSE
+npm lock development,node_modules/lightningcss-darwin-x64,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-freebsd-x64,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-linux-arm-gnueabihf,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-linux-arm64-gnu,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-linux-arm64-musl,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-linux-x64-gnu,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-linux-x64-musl,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-win32-arm64-msvc,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/lightningcss-win32-x64-msvc,1.33.0,MPL-2.0,no local top-level text located
+npm lock development,node_modules/locate-path,6.0.0,MIT,license
+npm lock development,node_modules/loupe,3.2.1,MIT,LICENSE
+npm lock development,node_modules/magic-string,1.4.5,MIT,LICENSE
+npm lock development,node_modules/minimatch,11.0.10,BlueOak-1.0.0,LICENSE.md
+npm lock development,node_modules/ms,2.1.3,MIT,license.md
+npm lock development,node_modules/nanoid,3.3.20,MIT,LICENSE
+npm lock development,node_modules/natural-compare,1.4.0,MIT,no local top-level text located
+npm lock development,node_modules/optionator,0.9.4,MIT,LICENSE
+npm lock development,node_modules/p-limit,3.1.0,MIT,license
+npm lock development,node_modules/p-locate,5.0.0,MIT,license
+npm lock development,node_modules/path-exists,4.0.0,MIT,license
+npm lock development,node_modules/path-key,3.1.1,MIT,license
+npm lock development,node_modules/pathe,2.0.3,MIT,LICENSE
+npm lock development,node_modules/pathval,2.0.1,MIT,LICENSE
+npm lock development,node_modules/picocolors,1.1.1,ISC,LICENSE
+npm lock development,node_modules/picomatch,4.0.7,MIT,LICENSE
+npm lock development,node_modules/playwright,1.62.1,Apache-2.0,LICENSE; NOTICE
+npm lock development,node_modules/playwright-core,1.62.1,Apache-2.0,LICENSE; NOTICE
+npm lock development,node_modules/playwright/node_modules/fsevents,2.3.2,MIT,LICENSE
+npm lock development,node_modules/postcss,8.5.34,MIT,LICENSE
+npm lock development,node_modules/prelude-ls,1.2.1,MIT,LICENSE
+npm lock development,node_modules/punycode,2.3.1,MIT,LICENSE-MIT.txt
+npm lock development,node_modules/qified,0.10.1,MIT,LICENSE
+npm lock development,node_modules/qified/node_modules/hookified,2.2.0,MIT,LICENSE
+npm lock production dependency,node_modules/react,19.3.1,MIT,LICENSE
+npm lock production dependency,node_modules/react-dom,19.3.1,MIT,LICENSE
+npm lock production dependency,node_modules/react-is,19.3.1,MIT,LICENSE
+npm lock production dependency,node_modules/react-redux,9.3.1,MIT,LICENSE.md
+npm lock production dependency,node_modules/recharts,3.11.3,MIT,LICENSE
+npm lock production dependency,node_modules/redux,5.0.1,MIT,LICENSE.md
+npm lock production dependency,node_modules/redux-thunk,3.1.0,MIT,LICENSE.md
+npm lock production dependency,node_modules/reselect,5.2.0,MIT,LICENSE
+npm lock development,node_modules/rollup,4.69.3,MIT,LICENSE.md
+npm lock production dependency,node_modules/scheduler,0.28.0,MIT,LICENSE
+npm lock development,node_modules/semver,7.8.6,ISC,LICENSE
+npm lock development,node_modules/shebang-command,2.0.0,MIT,license
+npm lock development,node_modules/shebang-regex,3.0.0,MIT,license
+npm lock development,node_modules/siginfo,2.0.0,ISC,LICENSE
+npm lock development,node_modules/source-map-js,1.3.0,BSD-3-Clause,LICENSE
+npm lock development,node_modules/stackback,0.0.2,MIT,no local top-level text located
+npm lock development,node_modules/std-env,3.10.0,MIT,LICENCE
+npm lock development,node_modules/strip-literal,3.1.0,MIT,LICENSE
+npm lock development,node_modules/tailwindcss,4.3.5,MIT,LICENSE
+npm lock development,node_modules/tapable,2.3.4,MIT,LICENSE
+npm lock production dependency,node_modules/tiny-invariant,1.3.3,MIT,LICENSE
+npm lock development,node_modules/tinybench,2.9.0,MIT,LICENSE
+npm lock development,node_modules/tinyexec,0.3.2,MIT,LICENSE
+npm lock development,node_modules/tinyglobby,0.2.17,MIT,LICENSE
+npm lock development,node_modules/tinypool,1.1.1,MIT,LICENSE
+npm lock development,node_modules/tinyrainbow,2.0.0,MIT,LICENCE
+npm lock development,node_modules/tinyspy,4.0.6,MIT,LICENCE
+npm lock development,node_modules/ts-api-utils,2.5.0,MIT,LICENSE.md
+npm lock development,node_modules/type-check,0.4.0,MIT,LICENSE
+npm lock development,node_modules/typescript,5.9.3,Apache-2.0,LICENSE.txt
+npm lock development,node_modules/typescript-eslint,8.74.0,MIT,LICENSE
+npm lock development,node_modules/undici-types,6.21.0,MIT,LICENSE
+npm lock development,node_modules/uri-js,4.4.1,BSD-2-Clause,LICENSE
+npm lock production dependency,node_modules/use-sync-external-store,1.7.0,MIT,LICENSE
+npm lock production dependency,node_modules/victory-vendor,38.1.1,MIT AND ISC AND BSD-3-Clause,LICENSE.txt
+npm lock development,node_modules/vite,7.3.8,MIT,LICENSE.md
+npm lock development,node_modules/vite-node,3.2.4,MIT,LICENSE
+npm lock development,node_modules/vitest,3.2.7,MIT,LICENSE.md
+npm lock development,node_modules/vitest/node_modules/magic-string,0.30.21,MIT,LICENSE
+npm lock development,node_modules/which,2.0.2,ISC,LICENSE
+npm lock development,node_modules/why-is-node-running,2.3.0,MIT,LICENSE
+npm lock development,node_modules/word-wrap,1.2.5,MIT,LICENSE
+npm lock development,node_modules/yocto-queue,0.1.0,MIT,license
+shipped Debian package,adduser,3.134,GPL-2+,/usr/share/doc/adduser/copyright
+shipped Debian package,apt,2.6.2,"BSD-3-clause, Expat, GPL-2, GPL-2+",/usr/share/doc/apt/copyright
+shipped Debian package,base-files,12.4+deb12u15,consult copyright/source,/usr/share/doc/base-files/copyright
+shipped Debian package,base-passwd,3.6.1,"GPL-2, public-domain",/usr/share/doc/base-passwd/copyright
+shipped Debian package,bash,5.2.15-2+b13,"BSD-4-clause-UC, BSD-4-clause-UC and MIT-like, GFDL-NIV-1.3, GPL-2+, GPL-3+, GPL-3+ with Bison exception, Latex2e, MIT-like, permissive",/usr/share/doc/bash/copyright
+shipped Debian package,bsdutils,1:2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/bsdutils/copyright
+shipped Debian package,ca-certificates,20250419~deb12u2,"GPL-2+, MPL-2.0",/usr/share/doc/ca-certificates/copyright
+shipped Debian package,coreutils,9.1-1,"BSD-4-clause-UC, FSFULLR, GFDL-NIV-1.3, GPL-3+, GPL-3+ and BSD-4-clause-UC, GPL-3+ and ISC, ISC",/usr/share/doc/coreutils/copyright
+shipped Debian package,dash,0.5.12-2,"BSD-3-Clause, BSD-3-clause, GPL-2+, public-domain",/usr/share/doc/dash/copyright
+shipped Debian package,debconf,1.5.82,BSD-2-clause,/usr/share/doc/debconf/copyright
+shipped Debian package,debian-archive-keyring,2023.3+deb12u2,consult copyright/source,/usr/share/doc/debian-archive-keyring/copyright
+shipped Debian package,debianutils,5.7-0.5~deb12u1,"GPL-2+, SMAIL-GPL, public-domain",/usr/share/doc/debianutils/copyright
+shipped Debian package,diffutils,1:3.8-4,"FSFAP, FSFULLR, GFDL-NIV-1.3, GPL-2+, GPL-3+, GPL-3+ and FSFULLR, GPL-3+ with autoconf exception, GPL-3+ with texinfo exception, LGPL-2.0+, LGPL-2.1+, LGPL-3.0+, LGPL-3.0+ or GPL-2+, X11, public-domain",/usr/share/doc/diffutils/copyright
+shipped Debian package,dpkg,1.21.23,"BSD-2-clause, GPL-2, GPL-2+, public-domain-s-s-d",/usr/share/doc/dpkg/copyright
+shipped Debian package,e2fsprogs,1.47.0-2+b2,"Apache-2, BSD-3-Clause, GPL or MIT-US-export, GPL-2, GPL-2+ with Texinfo exception, ISC, Kazlib, LGPL-2, Latex2e",/usr/share/doc/e2fsprogs/copyright
+shipped Debian package,findutils,4.9.0-4,"BSD-3-clause, BSD-3-clause and/or GPL-3+, FSFAP, FSFULLR, GFDL-NIV-1.3+, GPL with automake exception, GPL-2+, GPL-2+ with Autoconf-data exception, GPL-3+, GPL-3+ with Autoconf-data exception, GPL-3+ with Bison-2.2 exception, ISC, ISC and/or LGPL-2.1+, LGPL-2+, LGPL-2.1+, LGPL-3, LGPL-3+, X11, public-domain",/usr/share/doc/findutils/copyright
+shipped Debian package,gcc-12-base,12.2.0-14+deb12u1,consult copyright/source,/usr/share/doc/gcc-12-base/copyright
+shipped Debian package,gpgv,2.2.40-1.1+deb12u2,"BSD-3-clause, CC0-1.0, Expat, GPL-3+, GPL-3+ or BSD-3-clause, LGPL-2.1+, LGPL-3+, RFC-Reference, TinySCHEME, permissive",/usr/share/doc/gpgv/copyright
+shipped Debian package,grep,3.8-5,GPL-3+,/usr/share/doc/grep/copyright
+shipped Debian package,gzip,1.12-1,"FSF-manpages, GFDL-1.3+-no-invariant, GPL-3+",/usr/share/doc/gzip/copyright
+shipped Debian package,hostname,3.23+nmu1,GPL-2,/usr/share/doc/hostname/copyright
+shipped Debian package,init-system-helpers,1.65.2+deb12u1,"BSD-3-clause, GPL-2+",/usr/share/doc/init-system-helpers/copyright
+shipped Debian package,libacl1,2.3.1-3,"GPL-2+, LGPL-2+",/usr/share/doc/libacl1/copyright
+shipped Debian package,libapt-pkg6.0,2.6.2,"BSD-3-clause, Expat, GPL-2, GPL-2+",/usr/share/doc/libapt-pkg6.0/copyright
+shipped Debian package,libattr1,1:2.5.1-4,"GPL-2+, LGPL-2+",/usr/share/doc/libattr1/copyright
+shipped Debian package,libaudit-common,1:3.0.9-1,"GPL-2, LGPL-2.1",/usr/share/doc/libaudit-common/copyright
+shipped Debian package,libaudit1,1:3.0.9-1,"GPL-2, LGPL-2.1",/usr/share/doc/libaudit1/copyright
+shipped Debian package,libblkid1,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/libblkid1/copyright
+shipped Debian package,libbz2-1.0,1.0.8-5+b1,"BSD-variant, GPL-2",/usr/share/doc/libbz2-1.0/copyright
+shipped Debian package,libc-bin,2.36-9+deb12u14,consult copyright/source,/usr/share/doc/libc-bin/copyright
+shipped Debian package,libc6,2.36-9+deb12u14,consult copyright/source,/usr/share/doc/libc6/copyright
+shipped Debian package,libcap-ng0,0.8.3-1+b3,"GPL-2+, GPL-3, LGPL-2.1+",/usr/share/doc/libcap-ng0/copyright
+shipped Debian package,libcap2,1:2.66-4+deb12u3+b1,"BSD-3-clause, BSD-3-clause or GPL-2, BSD-3-clause or GPL-2+, GPL-2, GPL-2+",/usr/share/doc/libcap2/copyright
+shipped Debian package,libcom-err2,1.47.0-2+b2,"Apache-2, BSD-3-Clause, GPL or MIT-US-export, GPL-2, GPL-2+ with Texinfo exception, ISC, Kazlib, LGPL-2, Latex2e",/usr/share/doc/libcom-err2/copyright
+shipped Debian package,libcrypt1,1:4.4.33-2,consult copyright/source,/usr/share/doc/libcrypt1/copyright
+shipped Debian package,libdb5.3,5.3.28+dfsg2-1,"Artistic or BSD-3-clause, BSD-3-clause, BSD-3-clause-fjord, GPL, GPL or Artistic, GPL-3, MIT-old, Ms-PL, Sleepycat, Sleepycat and BSD-3-clause, TCL-like, X11, zlib",/usr/share/doc/libdb5.3/copyright
+shipped Debian package,libdebconfclient0,0.270,"BSD-2-Clause, BSD-2-clause, GPL-2+",/usr/share/doc/libdebconfclient0/copyright
+shipped Debian package,libext2fs2,1.47.0-2+b2,"Apache-2, BSD-3-Clause, GPL or MIT-US-export, GPL-2, GPL-2+ with Texinfo exception, ISC, Kazlib, LGPL-2, Latex2e",/usr/share/doc/libext2fs2/copyright
+shipped Debian package,libffi8,3.4.4-1,"Expat, GPL, GPL-2+, GPL-3+, MPL-1.1 or GPL-2+ or LGPL-2.1+, X11, public-domain",/usr/share/doc/libffi8/copyright
+shipped Debian package,libgcc-s1,12.2.0-14+deb12u1,consult copyright/source,doc symlink: gcc-12-base
+shipped Debian package,libgcrypt20,1.10.1-3+deb12u1,consult copyright/source,/usr/share/doc/libgcrypt20/copyright
+shipped Debian package,libgdbm6,1.23-3,"GFDL-NIV-1.3+, GPL-2+, GPL-3+",/usr/share/doc/libgdbm6/copyright
+shipped Debian package,libgmp10,2:6.2.1+dfsg1-1.1,"GPL-2+, GPL-2+ or LGPL-3+, GPL-3+, GPL-3+ with Bison exception, LGPL-3+",/usr/share/doc/libgmp10/copyright
+shipped Debian package,libgnutls30,3.7.9-2+deb12u7,"Apache-2.0, BSD-3-Clause, CC0 license, Expat, GPLv3+, LGPLv2.1+, LGPLv3+_or_GPLv2+, The main library is licensed under GNU Lesser",/usr/share/doc/libgnutls30/copyright
+shipped Debian package,libgpg-error0,1.46-1,"BSD-3-clause, GPL-3+, LGPL-2.1+, LGPL-2.1+ or BSD-3-clause, g10-permissive",/usr/share/doc/libgpg-error0/copyright
+shipped Debian package,libgssapi-krb5-2,1.20.1-2+deb12u5,consult copyright/source,/usr/share/doc/libgssapi-krb5-2/copyright
+shipped Debian package,libhogweed6,3.8.1-2,"Expat, GAP, GPL-2, GPL-2+, GPL-3+, GPL-3+ with Autoconf exception, LGPL-2+, LGPL-3+, LGPL-3+ or GPL-2+, public-domain",/usr/share/doc/libhogweed6/copyright
+shipped Debian package,libidn2-0,2.3.3-1+b1,"GPL-2+, GPL-3+, LGPL-3+, LGPL-3+ or GPL-2+, Unicode",/usr/share/doc/libidn2-0/copyright
+shipped Debian package,libk5crypto3,1.20.1-2+deb12u5,consult copyright/source,/usr/share/doc/libk5crypto3/copyright
+shipped Debian package,libkeyutils1,1.6.3-2,"GPL-2+, LGPL-2+",/usr/share/doc/libkeyutils1/copyright
+shipped Debian package,libkrb5-3,1.20.1-2+deb12u5,consult copyright/source,/usr/share/doc/libkrb5-3/copyright
+shipped Debian package,libkrb5support0,1.20.1-2+deb12u5,consult copyright/source,/usr/share/doc/libkrb5support0/copyright
+shipped Debian package,liblz4-1,1.9.4-1,"BSD-2-clause, GPL-2+, GPL-2+ or BSD-2-clause",/usr/share/doc/liblz4-1/copyright
+shipped Debian package,liblzma5,5.4.1-1+deb12u2,"Autoconf, GPL-2, GPL-2+, LGPL-2.1+, PD, PD-debian, config-h, noderivs, none, permissive-fsf, permissive-nowarranty, probably-PD",/usr/share/doc/liblzma5/copyright
+shipped Debian package,libmd0,1.0.4-2,"BSD-2-clause, BSD-2-clause-NetBSD, BSD-3-clause, BSD-3-clause-Aaron-D-Gifford, Beerware, ISC, public-domain-md4, public-domain-md5, public-domain-sha1",/usr/share/doc/libmd0/copyright
+shipped Debian package,libmount1,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/libmount1/copyright
+shipped Debian package,libncursesw6,6.4-4,consult copyright/source,doc symlink: libtinfo6
+shipped Debian package,libnettle8,3.8.1-2,"Expat, GAP, GPL-2, GPL-2+, GPL-3+, GPL-3+ with Autoconf exception, LGPL-2+, LGPL-3+, LGPL-3+ or GPL-2+, public-domain",/usr/share/doc/libnettle8/copyright
+shipped Debian package,libnsl2,1.3.0-2,"BSD-3-clause, GPL-2+-autoconf-exception, GPL-2+-libtool-exception, GPL-3+-autoconf-exception, LGPL-2.1, LGPL-2.1+, MIT, permissive-autoconf-m4, permissive-autoconf-m4-no-warranty, permissive-configure, permissive-fsf, permissive-makefile-in",/usr/share/doc/libnsl2/copyright
+shipped Debian package,libp11-kit0,0.24.1-2,"Apache-2.0, BSD-3-Clause, ISC, ISC+IBM, LGPL-2.1+, permissive-like-automake-output, same-as-rest-of-p11kit",/usr/share/doc/libp11-kit0/copyright
+shipped Debian package,libpam-modules,1.5.2-6+deb12u2,"BSD-3-clause or GPL, BSD-tcp_wrappers, Beerware, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, LGPL-2+, public-domain",/usr/share/doc/libpam-modules/copyright
+shipped Debian package,libpam-modules-bin,1.5.2-6+deb12u2,"BSD-3-clause or GPL, BSD-tcp_wrappers, Beerware, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, LGPL-2+, public-domain",/usr/share/doc/libpam-modules-bin/copyright
+shipped Debian package,libpam-runtime,1.5.2-6+deb12u2,"BSD-3-clause or GPL, BSD-tcp_wrappers, Beerware, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, LGPL-2+, public-domain",/usr/share/doc/libpam-runtime/copyright
+shipped Debian package,libpam0g,1.5.2-6+deb12u2,"BSD-3-clause or GPL, BSD-tcp_wrappers, Beerware, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, LGPL-2+, public-domain",/usr/share/doc/libpam0g/copyright
+shipped Debian package,libpcre2-8-0,10.42-1+deb12u2,"BSD-2-clause, BSD-3-clause, BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, X11, public-domain",/usr/share/doc/libpcre2-8-0/copyright
+shipped Debian package,libreadline8,8.2-1.3,"GFDL-NIV-1.3+, GPL-2+, GPL-3, GPL-3+, ISC-no-attribution",/usr/share/doc/libreadline8/copyright
+shipped Debian package,libseccomp2,2.5.4-1+deb12u1,LGPL-2.1,/usr/share/doc/libseccomp2/copyright
+shipped Debian package,libselinux1,3.4-1+b6,consult copyright/source,/usr/share/doc/libselinux1/copyright
+shipped Debian package,libsemanage-common,3.4-1,consult copyright/source,/usr/share/doc/libsemanage-common/copyright
+shipped Debian package,libsemanage2,3.4-1+b5,consult copyright/source,/usr/share/doc/libsemanage2/copyright
+shipped Debian package,libsepol2,3.4-2.1,"GPL-2, GPL-2+, LGPL-2.1+, Zlib",/usr/share/doc/libsepol2/copyright
+shipped Debian package,libsmartcols1,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/libsmartcols1/copyright
+shipped Debian package,libsqlite3-0,3.40.1-2+deb12u2,"GPL-2+, public-domain",/usr/share/doc/libsqlite3-0/copyright
+shipped Debian package,libss2,1.47.0-2+b2,"Apache-2, BSD-3-Clause, GPL or MIT-US-export, GPL-2, GPL-2+ with Texinfo exception, ISC, Kazlib, LGPL-2, Latex2e",/usr/share/doc/libss2/copyright
+shipped Debian package,libssl3,3.0.22-1~deb12u2,"Apache-2.0, Artistic, Artistic or GPL-1+, GPL-1+",/usr/share/doc/libssl3/copyright
+shipped Debian package,libstdc++6,12.2.0-14+deb12u1,consult copyright/source,doc symlink: gcc-12-base
+shipped Debian package,libsystemd0,252.39-1~deb12u2,"CC0-1.0, Expat, GPL-2 with Linux-syscall-note exception, GPL-2+, LGPL-2.1+, public-domain",/usr/share/doc/libsystemd0/copyright
+shipped Debian package,libtasn1-6,4.19.0-2+deb12u1,consult copyright/source,/usr/share/doc/libtasn1-6/copyright
+shipped Debian package,libtinfo6,6.4-4,"BSD-3-clause, MIT/X11, X11",/usr/share/doc/libtinfo6/copyright
+shipped Debian package,libtirpc-common,1.3.3+ds-1,"  BSD-2-Clause,   BSD-3-Clause,   BSD-4-Clause,   LGPL-2.1+,   PERMISSIVE,   __AUTO_PERMISSIVE__, BSD-3-Clause, GPL-2",/usr/share/doc/libtirpc-common/copyright
+shipped Debian package,libtirpc3,1.3.3+ds-1,"  BSD-2-Clause,   BSD-3-Clause,   BSD-4-Clause,   LGPL-2.1+,   PERMISSIVE,   __AUTO_PERMISSIVE__, BSD-3-Clause, GPL-2",/usr/share/doc/libtirpc3/copyright
+shipped Debian package,libudev1,252.39-1~deb12u2,"CC0-1.0, Expat, GPL-2 with Linux-syscall-note exception, GPL-2+, LGPL-2.1+, public-domain",/usr/share/doc/libudev1/copyright
+shipped Debian package,libunistring2,1.0-2,"FreeSoftware, GFDL-1.2+, GPL-2+, GPL-2+ with distribution exception, GPL-3+, GPL-3+ or GFDL-1.2+, LGPL-3+, LGPL-3+ or GPL-2+, MIT",/usr/share/doc/libunistring2/copyright
+shipped Debian package,libuuid1,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/libuuid1/copyright
+shipped Debian package,libxxhash0,0.8.1-1,"BSD-2-clause, GPL-2",/usr/share/doc/libxxhash0/copyright
+shipped Debian package,libzstd1,1.5.4+dfsg2-5,"BSD-3-clause, BSD-3-clause or GPL-2, Expat, GPL-2, zlib",/usr/share/doc/libzstd1/copyright
+shipped Debian package,login,1:4.13+dfsg1-1+deb12u2,"BSD-3-clause, GPL-1, GPL-2+, public-domain",/usr/share/doc/login/copyright
+shipped Debian package,logsave,1.47.0-2+b2,"Apache-2, BSD-3-Clause, GPL or MIT-US-export, GPL-2, GPL-2+ with Texinfo exception, ISC, Kazlib, LGPL-2, Latex2e",/usr/share/doc/logsave/copyright
+shipped Debian package,mawk,1.3.4.20200120-3.1,"CC-BY-3.0, GPL-2, X11",/usr/share/doc/mawk/copyright
+shipped Debian package,mount,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/mount/copyright
+shipped Debian package,ncurses-base,6.4-4,"BSD-3-clause, MIT/X11, X11",/usr/share/doc/ncurses-base/copyright
+shipped Debian package,ncurses-bin,6.4-4,"BSD-3-clause, MIT/X11, X11",/usr/share/doc/ncurses-bin/copyright
+shipped Debian package,netbase,6.4,GPL-2,/usr/share/doc/netbase/copyright
+shipped Debian package,openssl,3.0.22-1~deb12u2,"Apache-2.0, Artistic, Artistic or GPL-1+, GPL-1+",/usr/share/doc/openssl/copyright
+shipped Debian package,passwd,1:4.13+dfsg1-1+deb12u2,"BSD-3-clause, GPL-1, GPL-2+, public-domain",/usr/share/doc/passwd/copyright
+shipped Debian package,perl-base,5.36.0-7+deb12u4," CC0-1.0, Artistic, Artistic or GPL-1+ or Artistic-dist, Artistic-2, Artistic-dist, BSD-3-clause, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, DONT-CHANGE-THE-GPL, Expat, Expat or GPL-1+ or Artistic, GPL-1+, GPL-1+ or Artistic, GPL-1+ or Artistic or Artistic-dist, GPL-1+ or Artistic, and BSD-3-clause-GENERIC, GPL-1+ or Artistic, and BSD-4-clause-POWERDOG, GPL-1+ or Artistic, and Expat, GPL-1+ or Artistic, ",/usr/share/doc/perl-base/copyright
+shipped Debian package,readline-common,8.2-1.3,"GFDL-NIV-1.3+, GPL-2+, GPL-3, GPL-3+, ISC-no-attribution",/usr/share/doc/readline-common/copyright
+shipped Debian package,sed,4.9-1+deb12u1,"BSD-4-clause-UC, BSL-1, GFDL-NIV-1.3+, GPL-3+, GPL-3+ and ISC, ISC, X11, pcre",/usr/share/doc/sed/copyright
+shipped Debian package,sysvinit-utils,3.06-4,"GPL-2.0, GPL-2.0+, GPL-3.0",/usr/share/doc/sysvinit-utils/copyright
+shipped Debian package,tar,1.34+dfsg-1.2+deb12u1,"GPL-2+, GPL-3+, GPL-3+ with Bison exception, LGPL-3+",/usr/share/doc/tar/copyright
+shipped Debian package,tzdata,2026f-0+deb12u1,public-domain,/usr/share/doc/tzdata/copyright
+shipped Debian package,usr-is-merged,37~deb12u1,GPL-2+,/usr/share/doc/usr-is-merged/copyright
+shipped Debian package,util-linux,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/util-linux/copyright
+shipped Debian package,util-linux-extra,2.38.1-5+deb12u3,"BSD-3-clause, BSD-4-clause, BSLA, GPL-2, GPL-2+, GPL-3+, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, MIT, public-domain",/usr/share/doc/util-linux-extra/copyright
+shipped Debian package,zlib1g,1:1.2.13.dfsg-1,Zlib,/usr/share/doc/zlib1g/copyright
+shipped Python wheel,pip,25.0.1,MIT,LICENSE.txt
+shipped Python wheel,absl-py,2.5.1,Apache-2.0,licenses/AUTHORS; licenses/LICENSE
+shipped Python wheel,annotated-doc,0.0.7,MIT,licenses/LICENSE
+shipped Python wheel,annotated-types,0.8.0,MIT,licenses/LICENSE
+shipped Python wheel,anyio,4.16.0,MIT,licenses/LICENSE
+shipped Python wheel,click,8.5.1,BSD-3-Clause,licenses/LICENSE.txt
+shipped Python wheel,fastapi,0.165.0,MIT,licenses/LICENSE
+shipped Python wheel,h11,0.16.0,MIT,licenses/LICENSE.txt
+shipped Python wheel,idna,3.20,BSD-3-Clause,licenses/LICENSE.md
+shipped Python wheel,immutabledict,4.3.1,MIT,licenses/LICENSE
+shipped Python wheel,numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,licenses/LICENSE.txt; licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt; licenses/numpy/_core/src/common/pythoncapi-compat/COPYING; licenses/numpy/_core/src/highway/LICENSE; licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt; licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md; licenses/numpy/_core/src/umath/svml/LICENSE; licenses/numpy/fft/pocketfft/LICENSE.md; licenses/numpy/linalg/lapack_lite/LICENSE.txt; licenses/numpy/ma/LICENSE; licenses/numpy/random/LICENSE.md; licenses/numpy/random/src/distributions/LICENSE.md; licenses/numpy/random/src/mt19937/LICENSE.md; licenses/numpy/random/src/pcg64/LICENSE.md; licenses/numpy/random/src/philox/LICENSE.md; licenses/numpy/random/src/sfc64/LICENSE.md; licenses/numpy/random/src/splitmix64/LICENSE.md
+shipped Python wheel,opentelemetry-api,1.45.3,Apache-2.0,licenses/LICENSE
+shipped Python wheel,ortools,9.15.6755,Apache 2.0,licenses/LICENSE
+shipped Python wheel,pandas,3.1.1,BSD-3-Clause,licenses/LICENSE; licenses/LICENSES/BOTTLENECK_LICENCE; licenses/LICENSES/DATEUTIL_LICENSE; licenses/LICENSES/HAVEN_LICENSE; licenses/LICENSES/HAVEN_MIT; licenses/LICENSES/KLIB_LICENSE; licenses/LICENSES/MUSL_LICENSE; licenses/LICENSES/NUMPY_LICENSE; licenses/LICENSES/PACKAGING_LICENSE; licenses/LICENSES/PSF_LICENSE; licenses/LICENSES/PYPERCLIP_LICENSE; licenses/LICENSES/PYUPGRADE_LICENSE; licenses/LICENSES/SAS7BDAT_LICENSE; licenses/LICENSES/STATSBASE_JL_LICENSE; licenses/LICENSES/ULTRAJSON_LICENSE; licenses/LICENSES/XSIMD_LICENSE; licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE; licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST; licenses/subprojects/fast_float-8.2.10/LICENSE-MIT
+shipped Python wheel,protobuf,6.33.6,3-Clause BSD License,LICENSE
+shipped Python wheel,pydantic,2.14.4,MIT,licenses/LICENSE
+shipped Python wheel,pydantic_core,2.50.5,MIT,licenses/LICENSE
+shipped Python wheel,python-dateutil,4.0.0,BSD-3-Clause,licenses/AUTHORS.md; licenses/LICENSE
+shipped Python wheel,starlette,1.10.0,BSD-3-Clause,licenses/LICENSE.md
+shipped Python wheel,typing_extensions,4.16.0,PSF-2.0,licenses/LICENSE
+shipped Python wheel,typing-inspection,0.4.5,MIT,licenses/LICENSE
+shipped Python wheel,tzdata,2026.6,Apache-2.0,licenses/LICENSE; licenses/licenses/LICENSE_APACHE
+shipped Python wheel,uvicorn,0.55.0,BSD-3-Clause,licenses/LICENSE.md
+shipped web asset,appearance.js,47a7af63cd9272eca01de3115adad44f2295265f62f2c9609ae8914b07d15995,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ContinuityPlanner-Cr1RNMji.js,12fdecb0e9a668b08174f2187ce0e3d678c23509fc727f61f7a0737676fa4fb1,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ImpactEvidence-CReiAv_0.css,01df4e68de3493e9d50a25554a446f1e5fbd10168e3f848b66634bef1dffc272,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ImpactEvidence-WUtVGZV0.js,a0f6044b39a72a41c839773b23ef1b64861836c7e21b906ad2824d210fce28fc,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,Rectangle-zuRZW-AX.js,c765a9631d92dc8a2d546b9baa3808ff2f794068e4ef485ddb91c49bb9cc197c,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ScenarioLaboratory-BtGmU4cN.js,00a1eade32016acf6433d3793a7ea24658670f519ee29a453d4c65b7902c4364,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,ShortageRadar-Cnr1XuwX.js,5619cb474d67e2582d87829a2d510b40a7d61301a9d2fee0a51bef10cab604e1,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,index-BtAkuF60.css,94726d6e12d666ff7cc9b3c2e5fd198f67314250254cc44c39bd7b035a08b47c,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,index-D6X_f1xW.js,b6cd1ce0c1241c486aba8550654396e81ef7daf1c7a6603c82941b03f17c0c12,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,planner-Bji_x-Je.css,b76ab83ed2ebca7da606f5836fa1863d020493aa4033258fbd394d8b1b76fd2f,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,planner-DybJ4kKb.js,fe376f6aad7ff61a26a2ff3b6b50e37c3fd1834714530e6ccf17367941372115,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,radar-BHzXFtfk.css,320c45da7ac0875626c034e60d1ef20622c3bc1fbdbdfebdb1e10662c0d92f22,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,radar-Br6oCE46.js,6b48d2c7a9248184e60bf2b32961f5052d40c140acd4f375f2cadfe62de34ec3,bundle requires module-to-notice mapping,0 banner comments;
+shipped web asset,index.html,83fd57e3e5c5912f9d8cf05a6280151129df83670b126fea073fb242f64ff271,bundle requires module-to-notice mapping,0 banner comments;
+uv lock,absl-py,2.5.1,Apache-2.0,See shipped wheel rows for image membership
+uv lock,annotated-doc,0.0.7,MIT,See shipped wheel rows for image membership
+uv lock,annotated-types,0.8.0,MIT,See shipped wheel rows for image membership
+uv lock,anyio,4.16.0,MIT,See shipped wheel rows for image membership
+uv lock,click,8.5.1,BSD-3-Clause,See shipped wheel rows for image membership
+uv lock,colorama,0.4.6,platform-specific / metadata unavailable,See shipped wheel rows for image membership
+uv lock,fastapi,0.165.0,MIT,See shipped wheel rows for image membership
+uv lock,h11,0.16.0,MIT,See shipped wheel rows for image membership
+uv lock,idna,3.20,BSD-3-Clause,See shipped wheel rows for image membership
+uv lock,immutabledict,4.3.1,MIT,See shipped wheel rows for image membership
+uv lock,iniconfig,2.3.1,MIT,See shipped wheel rows for image membership
+uv lock,medequiflow,0.1.0,platform-specific / metadata unavailable,See shipped wheel rows for image membership
+uv lock,numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,See shipped wheel rows for image membership
+uv lock,opentelemetry-api,1.45.3,Apache-2.0,See shipped wheel rows for image membership
+uv lock,ortools,9.15.6755,Apache 2.0,See shipped wheel rows for image membership
+uv lock,packaging,26.4,Apache-2.0 OR BSD-2-Clause,See shipped wheel rows for image membership
+uv lock,pandas,3.1.1,BSD-3-Clause,See shipped wheel rows for image membership
+uv lock,pluggy,1.7.0,MIT,See shipped wheel rows for image membership
+uv lock,protobuf,6.33.6,3-Clause BSD License,See shipped wheel rows for image membership
+uv lock,pydantic,2.14.4,MIT,See shipped wheel rows for image membership
+uv lock,pydantic-core,2.50.5,MIT,See shipped wheel rows for image membership
+uv lock,pygments,2.21.0,BSD-2-Clause,See shipped wheel rows for image membership
+uv lock,pytest,9.2.0,MIT,See shipped wheel rows for image membership
+uv lock,python-dateutil,4.0.0,BSD-3-Clause,See shipped wheel rows for image membership
+uv lock,starlette,1.10.0,BSD-3-Clause,See shipped wheel rows for image membership
+uv lock,typing-extensions,4.16.0,PSF-2.0,See shipped wheel rows for image membership
+uv lock,typing-inspection,0.4.5,MIT,See shipped wheel rows for image membership
+uv lock,tzdata,2026.6,Apache-2.0,See shipped wheel rows for image membership
+uv lock,uvicorn,0.55.0,BSD-3-Clause,See shipped wheel rows for image membership
